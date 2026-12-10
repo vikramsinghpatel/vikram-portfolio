@@ -1,0 +1,71 @@
+@use '../base/tokens' as *;
+@use '../base/mixins' as *;
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 4.25rem;
+    gap: $space-sm;
+  }
+
+  &__brand {
+    font-weight: 800;
+    font-size: 1.2rem;
+    text-decoration: none;
+  }
+
+  &__dot {
+    color: var(--accent-primary);
+  }
+
+  &__links {
+    display: none;
+    gap: $space-md;
+
+    @include respond(md) {
+      display: flex;
+    }
+
+    a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+
+      &:hover {
+        color: var(--accent-primary);
+      }
+    }
+  }
+
+  &__theme-group {
+    display: inline-flex;
+    background: var(--bg-subtle);
+    padding: 0.25rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+  }
+
+  &__theme-btn {
+    border: none;
+    background: transparent;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-secondary);
+
+    &.is-active {
+      background: var(--accent-primary);
+      color: #ffffff;
+    }
+  }
+}

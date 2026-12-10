@@ -1,0 +1,68 @@
+@use '../base/tokens' as *;
+
+.case-modal {
+  &__backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.72);
+    display: grid;
+    place-items: center;
+    padding: $space-sm;
+    z-index: 100;
+  }
+
+  &__box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: $radius-lg;
+    max-width: 680px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: $space-lg;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $space-xs;
+  }
+
+  &__tag {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+  }
+
+  &__close {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.5rem;
+    width: 2rem;
+    height: 2rem;
+    cursor: pointer;
+    display: inline-grid;
+    place-items: center;
+  }
+
+  &__title {
+    font-size: 1.5rem;
+    margin-bottom: $space-md;
+  }
+
+  &__section {
+    margin-top: $space-md;
+
+    h4 {
+      font-size: 1rem;
+      color: var(--accent-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+  }
+}
