@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { CaseStudy } from '../data/portfolioData';
+import { CaseStudyPreview } from './CaseStudyPreview';
 import '../styles/components/CaseStudyModal.scss';
 
 interface CaseStudyModalProps {
@@ -53,6 +54,8 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
           {project.title}
         </h3>
 
+        <CaseStudyPreview projectId={project.id} />
+
         <div className="case-modal__section">
           <h4>01. User Story</h4>
           <p>{project.story}</p>
@@ -69,7 +72,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
         </div>
 
         <div className="case-modal__section">
-          <h4>Outcome &amp; Impact</h4>
+          <h4>Outcome & Impact</h4>
           <p>{project.impact}</p>
         </div>
       </div>
