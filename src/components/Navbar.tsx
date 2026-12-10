@@ -20,6 +20,7 @@ export function Navbar({ theme, onThemeChange }: NavbarProps) {
         <nav aria-label="Primary Navigation" className="navbar__links">
           <a href="#work">Work</a>
           <a href="#process">Process</a>
+          <a href="#skills">Skills</a>
           <a href="#experience">Experience</a>
           <a href="#about">About</a>
         </nav>

@@ -10,10 +10,12 @@ interface CaseStudyModalProps {
 
 export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!project) return;
 
+    openerRef.current = document.activeElement as HTMLElement | null;
     closeBtnRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -23,7 +25,10 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      openerRef.current?.focus();
+    };
   }, [project, onClose]);
 
   if (!project) return null;
@@ -62,7 +67,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
         </div>
 
         <div className="case-modal__section">
-          <h4>02. Design</h4>
+          <h4>02. Figma Design (Wireframes, Prototypes &amp; Mockups)</h4>
           <p>{project.design}</p>
         </div>
 
@@ -72,7 +77,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
         </div>
 
         <div className="case-modal__section">
-          <h4>Outcome & Impact</h4>
+          <h4>Outcome &amp; Impact</h4>
           <p>{project.impact}</p>
         </div>
       </div>

@@ -9,9 +9,9 @@ export function CaseStudyPreview({ projectId }: CaseStudyPreviewProps) {
     return (
       <figure className="cs-preview" aria-label="Sanitized UI blueprint of multi-step citizen intake portal">
         <div className="cs-preview__grid">
-          {/* Left: Low-fi Wireframe */}
+          {/* Left: Figma Wireframe & Prototype */}
           <div className="cs-preview__pane cs-preview__pane--wireframe">
-            <span className="cs-preview__badge">01 · Figma Wireframe</span>
+            <span className="cs-preview__badge">01 · Figma Wireframe &amp; Prototype</span>
             <div className="cs-wf-stepper">
               <span className="is-done" />
               <span className="is-active" />
@@ -43,7 +43,7 @@ export function CaseStudyPreview({ projectId }: CaseStudyPreviewProps) {
             </div>
             <div className="cs-ui-field">
               <label>Validation State</label>
-              <div className="cs-ui-control is-error">Inline WCAG 2.1 Error Hint</div>
+              <div className="cs-ui-control is-error">Inline WCAG 2.1 / 2.2 Error Hint</div>
             </div>
             <div className="cs-ui-footer">
               <span className="cs-ui-pill">Keyboard Tab Ready</span>
@@ -52,7 +52,7 @@ export function CaseStudyPreview({ projectId }: CaseStudyPreviewProps) {
           </div>
         </div>
         <figcaption className="cs-preview__caption">
-          Sanitized architectural representation: Multi-step citizen form pattern built with SLDS tokens, LWC, and WCAG 2.1/2.2 focus & error semantics.
+          Sanitized architectural representation: Figma wireframes &amp; interactive prototypes translated into SLDS tokens, LWC, and WCAG 2.1 / 2.2 focus &amp; error semantics.
         </figcaption>
       </figure>
     );
@@ -63,7 +63,7 @@ export function CaseStudyPreview({ projectId }: CaseStudyPreviewProps) {
       <figure className="cs-preview" aria-label="Sanitized UI blueprint of business portal layout modernization">
         <div className="cs-preview__grid">
           <div className="cs-preview__pane cs-preview__pane--wireframe">
-            <span className="cs-preview__badge">01 · Layout Audit & Grid Spec</span>
+            <span className="cs-preview__badge">01 · Figma Flow &amp; Screen Mockup</span>
             <div className="cs-wf-header" />
             <div className="cs-wf-split">
               <div className="cs-wf-sidebar" />
@@ -87,13 +87,13 @@ export function CaseStudyPreview({ projectId }: CaseStudyPreviewProps) {
               </div>
               <div className="cs-ui-stat">
                 <strong>REST API Integration</strong>
-                <span>Clean presentation & data state separation</span>
+                <span>Clean presentation &amp; data state separation</span>
               </div>
             </div>
           </div>
         </div>
         <figcaption className="cs-preview__caption">
-          Sanitized architectural representation: Responsive Angular view templates and modular SCSS layout refactoring for high-traffic business filings.
+          Sanitized architectural representation: Figma prototypes &amp; screen mockups refactored into responsive Angular view templates and modular SCSS.
         </figcaption>
       </figure>
     );
@@ -103,7 +103,7 @@ export function CaseStudyPreview({ projectId }: CaseStudyPreviewProps) {
     <figure className="cs-preview" aria-label="Sanitized UI blueprint of Lernlupe React component library">
       <div className="cs-preview__grid">
         <div className="cs-preview__pane cs-preview__pane--wireframe">
-          <span className="cs-preview__badge">01 · Figma Component Specs</span>
+          <span className="cs-preview__badge">01 · Figma Prototype &amp; Mockup</span>
           <div className="cs-wf-block cs-wf-block--title" />
           <div className="cs-wf-row">
             <div className="cs-wf-card" />
@@ -120,7 +120,7 @@ export function CaseStudyPreview({ projectId }: CaseStudyPreviewProps) {
           </div>
           <div className="cs-ui-cards">
             <div className="cs-ui-stat">
-              <strong>Tokenized Spacing & Type</strong>
+              <strong>Tokenized Spacing &amp; Type</strong>
               <span>Pixel-accurate Figma-to-React execution</span>
             </div>
             <div className="cs-ui-stat">
@@ -131,7 +131,7 @@ export function CaseStudyPreview({ projectId }: CaseStudyPreviewProps) {
         </div>
       </div>
       <figcaption className="cs-preview__caption">
-        Sanitized architectural representation: Reusable React UI components and responsive SCSS grid system built from Figma specs.
+        Sanitized architectural representation: Figma wireframes, prototypes &amp; mockups built into reusable React UI components and responsive SCSS grids.
       </figcaption>
     </figure>
   );

@@ -13,7 +13,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
       <h3 className="project-card__title">{project.title}</h3>
       <p className="project-card__summary">{project.summary}</p>
 
-      <ul className="project-card__tags" aria-label="Technologies and skills used">
+      <ul className="project-card__tags" aria-label="Design tools and technologies used">
         {project.stack.map((tech) => (
           <li key={tech}>{tech}</li>
         ))}
@@ -24,7 +24,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
         className="project-card__cta"
         onClick={() => onSelect(project)}
       >
-        Explore User Story → Design → UI Code →
+        View Case Study: User Story → Figma → UI Code
       </button>
     </article>
   );
