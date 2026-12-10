@@ -4,107 +4,111 @@ export interface CaseStudy {
   title: string;
   summary: string;
   stack: string[];
-  storyChallenge: string;
-  figmaExecution: string;
-  codeAndA11y: string;
-  outcome: string;
-  liveUrl?: string;
-  figmaUrl?: string;
-  githubUrl?: string;
+  story: string;
+  design: string;
+  uiCode: string;
+  impact: string;
 }
 
 export interface ProcessStep {
   step: string;
+  stage: 'User Story' | 'Design' | 'UI Code';
   title: string;
   desc: string;
 }
 
+export interface SkillGroup {
+  category: string;
+  items: string[];
+}
+
+export const TECHNICAL_SKILLS: SkillGroup[] = [
+  {
+    category: 'Core UI & Design',
+    items: ['Figma', 'HTML5', 'CSS3', 'SCSS / Sass', 'JavaScript (ES6+)', 'Responsive Design'],
+  },
+  {
+    category: 'Accessibility & Quality',
+    items: ['WCAG 2.1 / 2.2', 'Semantic HTML', 'Keyboard Navigation', 'Screen Readers', 'Cross-Browser QA'],
+  },
+  {
+    category: 'Component Frameworks',
+    items: ['Salesforce LWC', 'SLDS Tokens', 'React.js', 'Angular', 'Component Architecture'],
+  },
+  {
+    category: 'Workflows & Integration',
+    items: ['User Story → Figma → Code', 'Cursor IDE (AI-Assisted)', 'REST API Integration', 'Git / GitHub / Jest'],
+  },
+];
+
 export const PROJECTS: CaseStudy[] = [
   {
-    id: 'aurads',
-    tag: 'Design System · Figma to React',
-    title: 'AuraDS — Accessible Multi-Theme Design System',
+    id: 'salesforce-lwc-portals',
+    tag: 'MTX Group · Salesforce LWC & SLDS',
+    title: 'VT TVRS, MA DESE, MO PRO, NYC MyCity Child Care & NYC DCAS',
     summary:
-      'End-to-end design system built from low-fidelity Figma wireframes and tokenized variables to a strict TypeScript, SCSS Modules, and Storybook component library.',
-    stack: ['Figma Variables', 'React', 'TypeScript', 'SCSS Modules', 'Storybook', 'WCAG 2.1 AA'],
-    storyChallenge:
-      'Teams often suffer from Figma-to-Code visual drift and inconsistent accessibility states across data-dense applications.',
-    figmaExecution:
-      'Created grayscale wireframes, semantic color/spacing Figma Variables, and component anatomy specs covering default, hover, focus, error, and disabled states.',
-    codeAndA11y:
-      'Architected 10+ typed React components with CSS custom properties supporting Light, Dark, and High-Contrast themes, roving tabindex, and focus traps.',
-    outcome:
-      'Zero axe-core accessibility violations in Storybook and instant multi-theme switching without component CSS overrides.',
+      'End-to-end presentation layer across 5 US state and municipal public portals built with Figma, SLDS tokens, Salesforce LWC, and WCAG 2.1/2.2 accessibility.',
+    stack: ['Figma', 'Salesforce LWC', 'SLDS', 'HTML5', 'SCSS', 'JS (ES6+)', 'WCAG 2.1 / 2.2'],
+    story:
+      'Translated complex public-service user stories and eligibility rules into clear multi-step citizen workflows, edge cases, and mobile-first requirements across 5 portals.',
+    design:
+      'Created Figma wireframes, SLDS-aligned spacing/color specs, and interactive form states covering default, focus, inline validation, and disabled behaviors.',
+    uiCode:
+      'Engineered 30+ reusable Salesforce LWC templates using semantic HTML5, modular SCSS, and ES6+ with keyboard focus handling and screen-reader landmarks.',
+    impact:
+      'Served 100,000+ public users across 5 portals with zero-regression UI releases and 100% WCAG accessibility compliance across core citizen workflows.',
   },
   {
-    id: 'govt-intake-portal',
-    tag: 'US State Govt · Story → Figma → Code',
-    title: 'Citizen Services & Multi-Step Intake Portal',
+    id: 'in-sos-inbiz',
+    tag: 'MTX Group · Angular & AI-Assisted Delivery',
+    title: 'IN SOS InBiz Business Services Portal',
     summary:
-      'Translated complex eligibility user stories into responsive Figma layouts and accessible multi-step form components—ready for seamless API integration.',
-    stack: ['Wireframing', 'Figma', 'HTML5', 'SCSS', 'Component Architecture', 'WCAG 2.1 AA'],
-    storyChallenge:
-      'Started from functional user stories requiring multi-section applicant forms with conditional fields, clear validation errors, and mobile responsiveness.',
-    figmaExecution:
-      'Mapped user flows, step indicators, inline error states, and responsive mobile layouts directly in Figma before development.',
-    codeAndA11y:
-      'Built semantic HTML5/SCSS form components with explicit label associations, aria-describedby error linking, and clean props for the API team.',
-    outcome:
-      'Enabled downstream logic developers to wire APIs rapidly with zero layout rework or accessibility audit regressions.',
+      'UI modernization, Angular template engineering, AI-assisted refactoring, and REST API integration for a high-traffic state business ecosystem.',
+    stack: ['Figma Specs', 'Angular', 'HTML5', 'SCSS', 'JS (ES6+)', 'REST APIs', 'Cursor IDE'],
+    story:
+      'Analyzed multi-step business registration and filing user stories where complex screens suffered from multi-browser layout shifts and slow initial rendering.',
+    design:
+      'Refined form grouping, visual hierarchy, and responsive breakpoints in Figma to keep dense business workflows clear across desktop, tablet, and mobile.',
+    uiCode:
+      'Built responsive Angular UI views using semantic HTML/SCSS, leveraged AI-assisted workflows for rapid refactoring, and wired frontend views to REST APIs.',
+    impact:
+      'Eliminated multi-browser layout shifts, improved initial rendering performance by up to 50%, and accelerated screen delivery by up to 60%.',
   },
   {
-    id: 'govt-caseworker-grid',
-    tag: 'US State Govt · Enterprise Data UI',
-    title: 'Caseworker Dashboard & Accessible Data Grid',
+    id: 'lernlupe-platform',
+    tag: 'Arcadix Infotech · React SaaS UI',
+    title: 'Lernlupe Special Education SaaS Platform',
     summary:
-      'Transformed dense case-tracking stories into scannable table patterns, status badges, and keyboard-navigable filter drawers across desktop and tablet screens.',
-    stack: ['Figma Specs', 'Responsive Grid', 'SCSS', 'React / LWC', 'Keyboard Navigation'],
-    storyChallenge:
-      'Caseworkers needed to scan high-density records, filter statuses, and review summaries quickly without horizontal layout breakage.',
-    figmaExecution:
-      'Designed clear visual hierarchy, high-contrast status tokens, and collapsible filter drawers tailored for desktop and tablet viewports.',
-    codeAndA11y:
-      'Engineered reusable table, badge, and drawer presentation components with logical keyboard tab flow and screen-reader announcements.',
-    outcome:
-      'Improved screen scannability and standardized table interactions across multiple modules.',
-  },
-  {
-    id: 'govt-styleguide',
-    tag: 'US State Govt · UI Standardization',
-    title: 'Cross-Module UI Style Guide & Component Toolkit',
-    summary:
-      'Consolidated inconsistent screens across public-sector modules into a unified Figma style guide and reusable SCSS token/component library.',
-    stack: ['Style Guides', 'Design Tokens', 'SCSS Architecture', 'UI Auditing'],
-    storyChallenge:
-      'Parallel feature teams were duplicating styles, causing inconsistent spacing, button variants, and form behaviors across modules.',
-    figmaExecution:
-      'Audited existing screens and established a single source of truth in Figma for typography, spacing scales, colors, and core UI patterns.',
-    codeAndA11y:
-      'Translated the style guide into modular SCSS variables, mixins, and shared presentation components consumed across teams.',
-    outcome:
-      'Eliminated duplicate CSS overrides and accelerated Story-to-UI delivery across 3–4 major project streams.',
+      'Reusable React component library and pixel-accurate responsive UI built from Figma mockups for European education markets.',
+    stack: ['Figma', 'React.js', 'HTML5', 'CSS3 / SCSS', 'JS (ES6+)', 'Accessibility', 'Jest'],
+    story:
+      'Mapped classroom and assessment workflows from product requirements for an international SaaS platform scaling across European browsers and tablets.',
+    design:
+      'Partnered with product designers to convert wireframes and high-fidelity Figma mockups into unified spacing, typography, and responsive grid rules.',
+    uiCode:
+      'Developed modular React UI components and SCSS stylesheets backed by Jest layout validation checks prior to production rollouts.',
+    impact:
+      'Delivered a stable, accessible UI layer across European rollouts with consistent cross-browser rendering.',
   },
 ];
 
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     step: '01',
-    title: 'Story & Flow Breakdown',
-    desc: 'Start directly from user stories and acceptance criteria—mapping journeys, edge cases, empty/error states, and responsive breakpoints.',
+    stage: 'User Story',
+    title: 'Requirements & Flow Mapping',
+    desc: 'Break down user stories and acceptance criteria—mapping citizen/user journeys, edge cases, validation states, and responsive breakpoints upfront.',
   },
   {
     step: '02',
-    title: 'Wireframing & Figma Systems',
-    desc: 'Translate requirements into wireframes, prototypes, and structured Figma components backed by spacing, typography, and color tokens.',
+    stage: 'Design',
+    title: 'Wireframes, Figma & Tokens',
+    desc: 'Translate user flows into clean Figma wireframes, reusable component specs, and SLDS/custom tokens so every state is defined before coding.',
   },
   {
     step: '03',
-    title: 'Semantic HTML & Modular SCSS',
-    desc: 'Convert Figma specs into clean markup and scalable SCSS architecture with zero visual drift across desktop, tablet, and mobile.',
-  },
-  {
-    step: '04',
-    title: 'Accessible, Integration-Ready UI',
-    desc: 'Deliver reusable presentation components with keyboard navigation, ARIA semantics, and clean props so API teams can wire logic fast.',
+    stage: 'UI Code',
+    title: 'Semantic, Accessible Components',
+    desc: 'Build semantic HTML5, modular SCSS, and accessible UI components across Salesforce LWC, Angular, or React—cleanly structured for API integration.',
   },
 ];

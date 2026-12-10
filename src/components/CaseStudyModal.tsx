@@ -54,23 +54,23 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
         </h3>
 
         <div className="case-modal__section">
-          <h4>1. The User Story &amp; Challenge</h4>
-          <p>{project.storyChallenge}</p>
+          <h4>01. User Story</h4>
+          <p>{project.story}</p>
         </div>
 
         <div className="case-modal__section">
-          <h4>2. Figma Exploration &amp; System Specs</h4>
-          <p>{project.figmaExecution}</p>
+          <h4>02. Design</h4>
+          <p>{project.design}</p>
         </div>
 
         <div className="case-modal__section">
-          <h4>3. Semantic Code &amp; Accessibility</h4>
-          <p>{project.codeAndA11y}</p>
+          <h4>03. UI Code</h4>
+          <p>{project.uiCode}</p>
         </div>
 
         <div className="case-modal__section">
-          <h4>4. Outcome &amp; Handoff Impact</h4>
-          <p>{project.outcome}</p>
+          <h4>Outcome &amp; Impact</h4>
+          <p>{project.impact}</p>
         </div>
       </div>
     </div>

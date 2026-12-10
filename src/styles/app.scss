@@ -13,8 +13,12 @@
 
 .process-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: 1fr;
   gap: $space-md;
+
+  @include respond(md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .process-card {
@@ -115,6 +119,48 @@
       &:hover {
         text-decoration: underline;
       }
+    }
+  }
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-md;
+
+  @include respond(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond(lg) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.skill-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: $radius-lg;
+  padding: $space-md;
+
+  h3 {
+    font-size: 1rem;
+    color: var(--accent-primary);
+    margin-bottom: $space-sm;
+  }
+
+  &__list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+
+    li {
+      background: var(--bg-subtle);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.28rem 0.65rem;
+      border-radius: 0.4rem;
     }
   }
 }

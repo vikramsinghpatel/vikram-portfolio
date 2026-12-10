@@ -24,7 +24,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
         className="project-card__cta"
         onClick={() => onSelect(project)}
       >
-        Read Story → Figma → Code Breakdown →
+        Explore User Story → Design → UI Code →
       </button>
     </article>
   );
