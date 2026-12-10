@@ -110,7 +110,9 @@
   &__links {
     display: flex;
     gap: $space-md;
-
+    @media (max-width: 768px){
+      flex-direction: column;
+    }
     a {
       font-weight: 600;
       color: var(--accent-primary);

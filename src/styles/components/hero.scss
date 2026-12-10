@@ -3,7 +3,9 @@
 
 .hero {
   padding: 4.5rem 0 3.5rem;
-
+  @media (max-width: 768px) {
+    padding: 1.5rem 0 3.5rem;
+  }
   &__grid {
     display: grid;
     grid-template-columns: 1fr;

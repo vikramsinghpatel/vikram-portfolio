@@ -8,16 +8,18 @@ export function Hero() {
         <div className="hero__grid">
           <div className="hero__content">
             <p className="hero__eyebrow">
-              Senior UI/UX Frontend Engineer · Design Systems & Accessibility
+              Senior UI/UX Designer & Frontend Engineer · Design Systems & Accessibility
             </p>
             <h1 className="hero__title">
               From User Story to Figma to Production-Ready UI.
             </h1>
             <p className="hero__sub">
-              Hi, I’m Vikram—a UI/UX Frontend Engineer with <strong>6.5+ years of experience</strong>{' '}
-              turning user stories into <strong>Figma wireframes & specs</strong>, then building
-              semantic, WCAG-accessible UI layers with <strong>HTML5, CSS3/SCSS, and JavaScript (ES6+)</strong>{' '}
-              across <strong>Salesforce LWC, Angular, and React</strong>.
+              Hi, I’m Vikram—a Senior UI/UX Designer & Frontend Engineer with{' '}
+              <strong>6.5+ years of experience</strong> turning product requirements into{' '}
+              <strong>Figma wireframes, interactive prototypes & design mockups</strong>, then
+              building semantic, WCAG-accessible UI layers with{' '}
+              <strong>HTML5, CSS3/SCSS, and JavaScript (ES6+)</strong> across{' '}
+              <strong>Salesforce LWC, Angular, and React</strong>.
             </p>
 
             <div className="hero__actions">
@@ -33,7 +35,7 @@ export function Hero() {
           <div className="hero__media">
             <img
               src={profilePic}
-              alt="Vikram Singh, Senior UI/UX Frontend Engineer"
+              alt="Vikram Singh, Senior UI/UX Designer and Frontend Engineer"
               className="hero__avatar"
             />
           </div>
@@ -42,11 +44,11 @@ export function Hero() {
         <div className="hero__metrics">
           <div>
             <strong>6.5+ Years</strong>
-            <span>Figma, HTML/SCSS, JS & A11y</span>
+            <span>Figma Prototypes, HTML/SCSS & JS</span>
           </div>
           <div>
-            <strong>6 Enterprise Apps</strong>
-            <span>LWC, Angular & React Portals</span>
+            <strong>100,000+ Users</strong>
+            <span>Enterprise LWC, Angular & React UI</span>
           </div>
           <div>
             <strong>30+ Components</strong>
