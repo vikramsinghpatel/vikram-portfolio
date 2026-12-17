@@ -66,9 +66,12 @@ export function WorkShowcase() {
      <figure className="project-dialog__device project-dialog__device--laptop">
       <figcaption>MacBook Air M5</figcaption>
       <div className="device-laptop">
-       <div className="device-laptop__screen">
-        <img src={selectedProject.screenshots.desktop} alt={`${selectedProject.title} displayed on a laptop screen`} loading="lazy" decoding="async" />
+       <div className="device-laptop__display">
+        <div className="device-laptop__screen">
+         <img src={selectedProject.screenshots.desktop} alt={`${selectedProject.title} displayed on a MacBook Air screen`} loading="lazy" decoding="async" />
+        </div>
        </div>
+       <div className="device-laptop__base"><span className="device-laptop__trackpad" /></div>
       </div>
      </figure>
      <figure className="project-dialog__device project-dialog__device--phone">
