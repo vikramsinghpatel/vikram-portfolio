@@ -6,6 +6,7 @@ import '../styles/components/WorkShowcase.scss';
 export function WorkShowcase() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const detailRef = useRef<HTMLElement>(null);
+  const pendingReturnId = useRef<string | null>(null);
   const selectedProject = PROJECTS.find(project => project.id === selectedId);
 
   useEffect(() => {
@@ -14,13 +15,27 @@ export function WorkShowcase() {
     detailRef.current?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
   }, [selectedProject]);
 
-  const returnToCard = (id: string) => {
-    setSelectedId(null);
+  useEffect(() => {
+    if (selectedId !== null || !pendingReturnId.current) return;
+
+    const id = pendingReturnId.current;
+    pendingReturnId.current = null;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     window.requestAnimationFrame(() => {
       const card = document.getElementById(`project-card-${id}`);
-      card?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
-      card?.focus({ preventScroll: true });
+      if (!card) return;
+
+      const stickyOffset = 112;
+      const targetTop = card.getBoundingClientRect().top + window.scrollY - stickyOffset;
+      window.scrollTo({ top: Math.max(0, targetTop), behavior: reducedMotion ? 'auto' : 'smooth' });
+      card.focus({ preventScroll: true });
     });
+  }, [selectedId]);
+
+  const returnToCard = (id: string) => {
+    pendingReturnId.current = id;
+    setSelectedId(null);
   };
 
   const handleSelect = (id: string) => {
