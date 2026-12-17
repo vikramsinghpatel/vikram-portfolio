@@ -15,10 +15,10 @@ export function WorkShowcase() {
  </div>
  <dialog ref={dialogRef} className="project-dialog" aria-labelledby="project-dialog-title" onClose={handleClose} onClick={event => { if (event.target === dialogRef.current) closeDialog(); }}>
   {selectedProject && <div className="project-dialog__content">
-   <div className="project-dialog__top"><span>{selectedProject.category}</span><button type="button" className="project-dialog__close" onClick={closeDialog} aria-label="Close project details"><span aria-hidden="true">×</span></button></div>
+   <div className="project-dialog__top"><span>{selectedProject.category}</span><button type="button" className="project-dialog__close" onClick={closeDialog} aria-label="Close project details"><span className="material-symbols-outlined" aria-hidden="true">close</span></button></div>
    <h2 id="project-dialog-title">{selectedProject.title}</h2><p className="project-dialog__summary">{selectedProject.summary}</p>
-   <div className="project-dialog__grid"><section><h3>Context</h3><p>{selectedProject.context}</p></section><section><h3>Design contribution</h3><p>{selectedProject.design}</p></section><section><h3>Frontend contribution</h3><p>{selectedProject.development}</p></section><section><h3>Outcome</h3><p>{selectedProject.outcome}</p></section></div>
-   <div className="project-dialog__stack"><span>TOOLS &amp; TECHNOLOGIES</span><p>{selectedProject.stack.join(' · ')}</p></div>
+   <div className="project-dialog__grid"><section><h3>What was the work about?</h3><p>{selectedProject.context}</p></section><section><h3>Where did I contribute to the design?</h3><p>{selectedProject.design}</p></section><section><h3>How did I help bring it to life?</h3><p>{selectedProject.development}</p></section><section><h3>What did the work support?</h3><p>{selectedProject.outcome}</p></section></div>
+   <div className="project-dialog__stack"><span>TOOLS I WORKED WITH</span><p>{selectedProject.stack.join(' · ')}</p></div>
   </div>}
  </dialog>
  </section>;
