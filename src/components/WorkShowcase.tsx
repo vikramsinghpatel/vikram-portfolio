@@ -96,6 +96,14 @@ export function WorkShowcase() {
       <div className="device-phone">
        <div className="device-phone__screen">
         <div className="device-phone-browser" aria-label="Mobile browser preview">
+         <div className="device-phone-status" aria-label="Phone status bar">
+          <span className="device-phone-status__time">9:41</span>
+          <span className="device-phone-status__indicators" aria-hidden="true">
+           <span className="device-phone-status__signal"><i /><i /><i /><i /></span>
+           <span className="device-phone-status__wifi">◔</span>
+           <span className="device-phone-status__battery"><i /></span>
+          </span>
+         </div>
          <div className="device-phone-browser__toolbar" aria-hidden="true">
           <span className="device-phone-browser__lock">▣</span>
           <span className="device-phone-browser__address">Website preview</span>
@@ -104,6 +112,14 @@ export function WorkShowcase() {
          <div className="device-phone-browser__viewport">
           <img src={selectedProject.screenshots.mobile} alt={`${selectedProject.title} mobile website preview`} loading="lazy" decoding="async" />
          </div>
+         <div className="device-phone-browser__bottom" aria-hidden="true">
+          <span className="device-phone-browser__back">‹</span>
+          <span className="device-phone-browser__forward">›</span>
+          <span className="device-phone-browser__share">↑</span>
+          <span className="device-phone-browser__tabs">▢</span>
+          <span className="device-phone-browser__more">•••</span>
+         </div>
+         <div className="device-phone-home"><span /></div>
         </div>
        </div>
       </div>
