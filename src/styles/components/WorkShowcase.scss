@@ -76,11 +76,12 @@
  position: sticky;
  top: 0;
  z-index: 2;
- display: grid;
+ display: flex;
  width: 42px;
  height: 42px;
  flex: 0 0 42px;
- place-items: center;
+ align-items: center;
+ justify-content: center;
  border: 1px solid var(--border-subtle);
  border-radius: 50%;
  background: var(--bg-subtle);
