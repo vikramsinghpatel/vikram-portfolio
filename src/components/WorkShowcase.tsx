@@ -115,7 +115,7 @@ export function WorkShowcase() {
          <div className="device-phone-browser__bottom" aria-hidden="true">
           <span className="device-phone-browser__back">‹</span>
           <span className="device-phone-browser__forward">›</span>
-          <span className="device-phone-browser__share">↑</span>
+          <span className="device-phone-browser__share">+</span>
           <span className="device-phone-browser__tabs">▢</span>
           <span className="device-phone-browser__more">•••</span>
          </div>
