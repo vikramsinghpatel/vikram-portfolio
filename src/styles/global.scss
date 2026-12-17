@@ -73,10 +73,10 @@ button {
 }
 
 .section-title {
-  font-family: $font-serif;
-  font-weight: 400;
+  font-family: $font-sans;
+  font-weight: 650;
   font-size: clamp(2.5rem, 5vw, 4.15rem);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
   line-height: 1.05;
   margin-bottom: $space-sm;
   color: var(--text-primary);
