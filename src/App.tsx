@@ -31,7 +31,7 @@ export function App() {
       <main id="main-content">
         <Hero />
 
-        <section id="work" className="section">
+        <section id="work" className="section work">
           <div className="container">
             <h2 className="section-title">Selected Work</h2>
             <p className="section-intro">

@@ -1,46 +1,63 @@
 :root,
 [data-theme='light'] {
-  --bg-page: #f8fafc;
+  // Clean gallery neutrals (high clarity without harsh glare)
+  --bg-page: #fafafa;
   --bg-surface: #ffffff;
-  --bg-subtle: #f1f5f9;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --accent-primary: #1d4ed8;
-  --accent-hover: #1e40af;
-  --accent-soft: #dbeafe;
-  --border-subtle: #e2e8f0;
-  --focus-ring: #2563eb;
-  --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.06);
+  --bg-subtle: #f4f4f5;
+  --text-primary: #09090b;      // Deep obsidian ink
+  --text-secondary: #52525b;    // Balanced slate-gray
+
+  // Monochrome ink accents (WCAG AAA compliant)
+  --accent-primary: #18181b;    // Carbon black for buttons & active states
+  --accent-hover: #3f3f46;      // Charcoal shift on hover
+  --accent-soft: #e4e4e7;       // Soft silver wash for tags & badges
+  --border-subtle: #e4e4e7;
+  --focus-ring: #09090b;
+
+  // Glass & elevation
+  --shadow-card: 0 8px 30px rgba(9, 9, 11, 0.06);
+  --bg-glass: rgba(255, 255, 255, 0.65);
+  --border-glass: rgba(255, 255, 255, 0.85);
 }
 
 [data-theme='dark'] {
-  --bg-page: #0b1120;
-  --bg-surface: #111827;
-  --bg-subtle: #1e293b;
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --accent-primary: #60a5fa;
-  --accent-hover: #93c5fd;
-  --accent-soft: rgba(59, 130, 246, 0.16);
-  --border-subtle: #334155;
-  --focus-ring: #93c5fd;
-  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.35);
+  // Deep obsidian & graphite surfaces
+  --bg-page: #09090b;
+  --bg-surface: #121215;
+  --bg-subtle: #1c1c21;
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+
+  // Crisp alabaster-white accents
+  --accent-primary: #ffffff;    // Stark white for high-impact contrast
+  --accent-hover: #d4d4d8;      // Cool silver on hover
+  --accent-soft: rgba(255, 255, 255, 0.1);
+  --border-subtle: #27272a;
+  --focus-ring: #ffffff;
+
+  // Glass & elevation
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.55);
+  --bg-glass: rgba(18, 18, 21, 0.68);
+  --border-glass: rgba(255, 255, 255, 0.14);
 }
 
 [data-theme='high-contrast'] {
   --bg-page: #000000;
-  --bg-surface: #0a0a0a;
-  --bg-subtle: #171717;
+  --bg-surface: #000000;
+  --bg-subtle: #121212;
   --text-primary: #ffffff;
-  --text-secondary: #facc15;
-  --accent-primary: #38bdf8;
-  --accent-hover: #7dd3fc;
-  --accent-soft: #1e293b;
+  --text-secondary: #facc15;    // Kept yellow for strict WCAG AAA distinction
+  --accent-primary: #ffffff;
+  --accent-hover: #e4e4e7;
+  --accent-soft: #27272a;
   --border-subtle: #ffffff;
   --focus-ring: #facc15;
   --shadow-card: none;
+  --bg-glass: #000000;
+  --border-glass: #ffffff;
 }
 
+// Layout & Scale Tokens
 $space-xs: 0.5rem;
 $space-sm: 1rem;
 $space-md: 1.5rem;

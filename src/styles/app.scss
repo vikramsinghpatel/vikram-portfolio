@@ -95,16 +95,15 @@
 }
 
 .portfolio-footer {
-  border-top: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-  padding: $space-lg 0;
-
+  padding: $space-md;
   &__inner {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: $space-md;
+    padding: $space-md;
+    @include glass-surface($blur: 8px, $radius: 25px);
   }
 
   &__links {

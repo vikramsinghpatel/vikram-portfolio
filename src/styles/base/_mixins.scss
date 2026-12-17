@@ -32,3 +32,34 @@
     outline-offset: 3px;
   }
 }
+
+@mixin dot-grid(
+  $bg: var(--bg-page),
+  $dot-color: var(--border-subtle),
+  $dot-size: 1.5px,
+  $space: $space-lg
+) {
+  background-color: $bg;
+  background-image: radial-gradient($dot-color $dot-size, transparent $dot-size);
+  background-size: $space $space;
+}
+
+@mixin glass-surface(
+  $blur: 8px,
+  $radius: $radius-lg,
+  $bg: var(--bg-glass),
+  $border: var(--border-glass),
+  $shadow: var(--shadow-card)
+) {
+  background: $bg;
+  border: 1px solid $border;
+  border-radius: $radius;
+  box-shadow: $shadow;
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+
+  [data-theme='high-contrast'] & {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

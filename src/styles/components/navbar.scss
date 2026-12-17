@@ -3,17 +3,15 @@
 
 .navbar {
   position: sticky;
-  top: 0;
+  top: 1.25rem;
   z-index: 50;
-  background: var(--bg-surface);
-  border-bottom: 1px solid var(--border-subtle);
-
   &__inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
     min-height: 4.25rem;
     gap: $space-sm;
+    @include glass-surface($blur: 8px, $radius: 25px);
   }
 
   &__brand {
@@ -58,7 +56,6 @@
     padding: 0.25rem;
     border-radius: 999px;
     border: 1px solid var(--border-subtle);
-
     @include respond-below(768px) {
       padding: 0.18rem;
     }
