@@ -5,7 +5,7 @@ const METRICS = [
   { value: '1M+ Users', label: 'Across five US public-sector portals' },
   { value: '30+ Components', label: 'Reusable Salesforce LWC components' },
 ];
-const CORE_SKILLS = ['Figma & Prototyping', 'User Flows', 'Design Systems', 'Accessibility', 'HTML & SCSS', 'Salesforce LWC', 'React & Angular'];
+const CORE_SKILLS = ['UI/UX & Figma', 'Design Systems', 'Accessibility', 'Frontend Engineering'];
 
 export function Hero() {
   return (
