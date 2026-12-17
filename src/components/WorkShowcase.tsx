@@ -95,7 +95,16 @@ export function WorkShowcase() {
       <figcaption>Mobile</figcaption>
       <div className="device-phone">
        <div className="device-phone__screen">
-        <img src={selectedProject.screenshots.mobile} alt={`${selectedProject.title} mobile website preview`} loading="lazy" decoding="async" />
+        <div className="device-phone-browser" aria-label="Mobile browser preview">
+         <div className="device-phone-browser__toolbar" aria-hidden="true">
+          <span className="device-phone-browser__lock">▣</span>
+          <span className="device-phone-browser__address">Website preview</span>
+          <span className="device-phone-browser__menu">⋯</span>
+         </div>
+         <div className="device-phone-browser__viewport">
+          <img src={selectedProject.screenshots.mobile} alt={`${selectedProject.title} mobile website preview`} loading="lazy" decoding="async" />
+         </div>
+        </div>
        </div>
       </div>
      </figure>
