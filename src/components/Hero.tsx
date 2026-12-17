@@ -1,3 +1,4 @@
+import profilePic from '../assets/vikram-profile_pic.jpeg';
 import '../styles/components/hero.scss';
 const HIGHLIGHTS = [
  { value: '6.5+', label: 'Years', detail: 'Figma prototypes, HTML/SCSS & JavaScript' },
@@ -7,6 +8,7 @@ const HIGHLIGHTS = [
 export function Hero() {
  return <section className="hero" id="home" aria-labelledby="hero-title">
   <div className="container hero__layout">
+   <div className="hero__portrait"><img src={profilePic} alt="Vikram Singh" /></div>
    <div className="hero__content">
     <p className="eyebrow-label">SENIOR UI/UX DESIGNER &amp; FRONTEND ENGINEER · DESIGN SYSTEMS &amp; ACCESSIBILITY</p>
     <h1 id="hero-title">From User Story to Figma to <span>Production-Ready UI.</span></h1>
