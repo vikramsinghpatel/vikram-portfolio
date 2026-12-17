@@ -1,12 +1,8 @@
 @use '../base/tokens' as *;
 @use '../base/mixins' as *;
-
 .work-section { scroll-margin-top: 5.5rem; }
 .work-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: $space-md;
-  margin-top: $space-lg;
-  @include respond(md) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @include respond(lg) { gap: $space-lg; }
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch;
+  gap: $space-md; margin-top: $space-lg;
+  @include respond(md) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: $space-lg; }
 }
