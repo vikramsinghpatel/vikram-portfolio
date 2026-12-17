@@ -12,7 +12,7 @@ const THEME_OPTIONS: { id: Theme; label: string; icon: ReactNode }[] = [
 export function Navbar({ theme, onThemeChange, progress, activeSection }: NavbarProps) {
  return <header className="navbar"><nav aria-label="Primary navigation" className="navbar__pill">
   <div className="navbar__links">{LINKS.map(link => <a key={link.id} href={`#${link.id}`} className={activeSection === link.id ? 'is-active' : ''}>{link.label}</a>)}</div>
-  {progress > 0.01 && <a href="#home" className="navbar__avatar-link" aria-label="Vikram Singh — Back to top"><img src={profilePic} alt="" className="navbar__avatar" /></a>}
+  {activeSection === 'work' && <a href="#home" className="navbar__avatar-link" aria-label="Vikram Singh — Back to top"><img src={profilePic} alt="" className="navbar__avatar" /></a>}
   <div role="group" aria-label="Color theme switcher" className="navbar__theme-group">{THEME_OPTIONS.map(option => <button key={option.id} type="button" aria-label={option.label} title={option.label} aria-pressed={theme === option.id} onClick={() => onThemeChange(option.id)} className={`navbar__theme-btn ${theme === option.id ? 'is-active' : ''}`}>{option.icon}</button>)}</div>
   <div className="navbar__progress" aria-hidden="true"><span className="navbar__progress-fill" style={{ transform: `scaleX(${progress})` }} /></div>
  </nav></header>;
