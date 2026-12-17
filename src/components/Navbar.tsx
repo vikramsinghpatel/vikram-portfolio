@@ -49,7 +49,7 @@ export function Navbar({ theme, onThemeChange, progress, activeSection }: Navbar
       <nav aria-label="Primary Navigation" className="navbar__pill">
         <div className="navbar__group">
           <a href="#work" className={activeSection === 'work' ? 'is-active' : ''}>
-            Work
+            Projects
           </a>
           <a href="#process" className={activeSection === 'process' ? 'is-active' : ''}>
             Process
