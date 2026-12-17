@@ -3,7 +3,7 @@ import profilePic from '../assets/vikram-profile_pic.jpeg';
 import '../styles/components/navbar.scss';
 export type Theme = 'light' | 'dark' | 'high-contrast';
 interface NavbarProps { theme: Theme; onThemeChange: (theme: Theme) => void; progress: number; activeSection: string; }
-const LINKS = [{ id: 'work', label: 'Work' }, { id: 'skills', label: 'Skills' }, { id: 'experience', label: 'Experience' }];
+const LINKS = [{ id: 'work', label: 'Work' }, { id: 'process', label: 'Process' }, { id: 'skills', label: 'Skills' }, { id: 'experience', label: 'Experience' }, { id: 'about', label: 'About' }];
 const THEME_OPTIONS: { id: Theme; label: string; icon: ReactNode }[] = [
  { id: 'light', label: 'Light theme', icon: <span className="material-symbols-outlined" aria-hidden="true">light_mode</span> },
  { id: 'dark', label: 'Dark theme', icon: <span className="material-symbols-outlined" aria-hidden="true">dark_mode</span> },
