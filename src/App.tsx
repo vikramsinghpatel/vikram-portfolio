@@ -62,8 +62,8 @@ export function App() {
         </section>
         <section id="experience" className="section">
           <div className="container">
-            <p className="eyebrow-label" data-reveal>CAREER & EDUCATION</p>
-            <h2 className="section-title" data-reveal data-delay="1">Experience <span>& background.</span></h2>
+            <p className="eyebrow-label" data-reveal>CAREER</p>
+            <h2 className="section-title" data-reveal data-delay="1">Professional <span>experience.</span></h2>
             <div className="editorial-list">
               <article className="editorial-row" data-reveal data-delay="1">
                 <span className="editorial-row__num">01</span>
@@ -79,13 +79,21 @@ export function App() {
                 <div className="editorial-row__title"><h3>Arcadix Infotech Pvt. Ltd.</h3><p>Senior Web Developer · Bengaluru, India · Mar 2020 – Nov 2021</p></div>
                 <div className="editorial-row__body"><p>Created Figma mockups and responsive HTML5, SCSS and React.js components for Lernlupe, an EdTech SaaS platform serving European markets. Worked with product designers on shared responsive patterns and verified cross-breakpoint and cross-browser consistency.</p></div>
               </article>
-              <article className="editorial-row" data-reveal data-delay="3">
-                <span className="editorial-row__num">03</span>
-                <div className="editorial-row__title"><h3>National Institute of Technology, Warangal</h3><p>Master of Computer Applications · 2014 – 2017</p></div>
-                <div className="editorial-row__body"><p>MCA</p></div>
-              </article>
             </div>
             <div className="experience-cta" data-reveal><a href="/Vikram_Singh_Resume.pdf" download className="pill-cta"><span>Download Resume</span><span className="pill-cta__icon" aria-hidden="true">↓</span></a></div>
+          </div>
+        </section>
+        <section id="education" className="section education-section">
+          <div className="container">
+            <p className="eyebrow-label" data-reveal>EDUCATION</p>
+            <h2 className="section-title" data-reveal data-delay="1">Academic <span>background.</span></h2>
+            <div className="editorial-list">
+              <article className="editorial-row" data-reveal data-delay="2">
+                <span className="editorial-row__num">01</span>
+                <div className="editorial-row__title"><h3>National Institute of Technology, Warangal</h3><p>Master of Computer Applications · 2014 – 2017</p></div>
+                <div className="editorial-row__body"><p>Master of Computer Applications (MCA).</p></div>
+              </article>
+            </div>
           </div>
         </section>
       </main>
@@ -96,6 +104,10 @@ export function App() {
           <div className="closing-footer__actions">
             <a href="mailto:vikrampatel1506@gmail.com" className="pill-cta pill-cta--outline"><span>vikrampatel1506@gmail.com</span><span className="pill-cta__icon" aria-hidden="true">↗</span></a>
             <a href="tel:+919532367620" className="closing-footer__secondary">+91 95323 67620</a>
+          </div>
+          <div className="closing-footer__socials" aria-label="Social profiles">
+            <a href="https://www.linkedin.com/in/vikram-singh-patel/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a href="https://github.com/vikramsinghpate" target="_blank" rel="noreferrer">GitHub ↗</a>
           </div>
           <div className="closing-footer__bottom"><strong>VS®</strong><span>Vikram Singh · Senior UI/UX Designer and Frontend Engineer · Jaipur, India</span><a href="#main-content">Back to top ↑</a></div>
         </div>
