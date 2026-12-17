@@ -10,8 +10,8 @@ export function WorkShowcase() {
  const closeDialog = () => { const dialog = dialogRef.current; if (dialog?.open) dialog.close(); else setSelectedProject(null); };
  const handleClose = () => { setSelectedProject(null); requestAnimationFrame(() => triggerRef.current?.focus({ preventScroll: true })); };
  return <section id="work" className="section work-section" aria-labelledby="work-title"><div className="container">
-  <div className="section-heading"><p className="eyebrow-label">SELECTED WORK · 2020—2026</p><h2 id="work-title" className="section-title">Projects shaped by people and purpose.</h2><p className="section-intro">A selection of public-sector and SaaS projects where I contributed across user experience, interface design and frontend development.</p></div>
-  <div className="work-grid">{PROJECTS.map((project, index) => <ProjectCard key={project.id} project={project} index={index + 1} onSelect={trigger => { triggerRef.current = trigger; setSelectedProject(project); }} />)}</div>
+  <div className="section-heading"><p className="eyebrow-label">SELECTED WORK</p><h2 id="work-title" className="section-title">Projects shaped by people and purpose.</h2><p className="section-intro">Enterprise public-sector portals and international SaaS products delivered through a consistent User Story → Figma Design → UI Code workflow.</p></div>
+  <div className="work-grid work-grid--stacked">{PROJECTS.map((project, index) => <ProjectCard key={project.id} project={project} index={index + 1} onSelect={trigger => { triggerRef.current = trigger; setSelectedProject(project); }} />)}</div>
  </div>
  <dialog ref={dialogRef} className="project-dialog" aria-labelledby="project-dialog-title" onClose={handleClose} onClick={event => { if (event.target === dialogRef.current) closeDialog(); }}>
   {selectedProject && <div className="project-dialog__content">
