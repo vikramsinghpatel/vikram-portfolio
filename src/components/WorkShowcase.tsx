@@ -1,96 +1,65 @@
 import { useEffect, useRef, useState } from 'react';
-import { PROJECTS } from '../data/portfolioData';
+import { PROJECTS, type CaseStudy } from '../data/portfolioData';
 import { ProjectCard } from './ProjectCard';
 import '../styles/components/WorkShowcase.scss';
 
+function ProjectArtwork({ index, title }: { index: number; title: string }) {
+  return (
+    <div className={`project-artwork project-artwork--${index % 4}`} aria-hidden="true">
+      <span className="project-artwork__eyebrow">PROJECT / {String(index + 1).padStart(2, '0')}</span>
+      <div className="project-artwork__composition">
+        <span className="project-artwork__ring" />
+        <span className="project-artwork__line project-artwork__line--one" />
+        <span className="project-artwork__line project-artwork__line--two" />
+        <span className="project-artwork__tile project-artwork__tile--one" />
+        <span className="project-artwork__tile project-artwork__tile--two" />
+        <span className="project-artwork__cross">+</span>
+      </div>
+      <span className="project-artwork__title">{title}</span>
+      <span className="project-artwork__caption">Selected project · {String(index + 1).padStart(2, '0')}</span>
+    </div>
+  );
+}
+
 export function WorkShowcase() {
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const detailRef = useRef<HTMLElement>(null);
-  const pendingReturnId = useRef<string | null>(null);
-  const selectedProject = PROJECTS.find(project => project.id === selectedId);
+  const [selectedProject, setSelectedProject] = useState<CaseStudy | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    if (!selectedProject) return;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    detailRef.current?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+    const dialog = dialogRef.current;
+    if (selectedProject && dialog && !dialog.open) dialog.showModal();
   }, [selectedProject]);
 
-  useEffect(() => {
-    if (selectedId !== null || !pendingReturnId.current) return;
-
-    const id = pendingReturnId.current;
-    pendingReturnId.current = null;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    window.requestAnimationFrame(() => {
-      const card = document.getElementById(`project-card-${id}`);
-      if (!card) return;
-
-      const stickyOffset = 112;
-      const targetTop = card.getBoundingClientRect().top + window.scrollY - stickyOffset;
-      window.scrollTo({ top: Math.max(0, targetTop), behavior: reducedMotion ? 'auto' : 'smooth' });
-      card.focus({ preventScroll: true });
-    });
-  }, [selectedId]);
-
-  const returnToCard = (id: string) => {
-    pendingReturnId.current = id;
-    setSelectedId(null);
-  };
-
-  const handleSelect = (id: string) => {
-    if (selectedId === id) {
-      returnToCard(id);
-      return;
-    }
-    setSelectedId(id);
+  const closeDialog = () => {
+    if (dialogRef.current?.open) dialogRef.current.close();
+    setSelectedProject(null);
   };
 
   return (
     <section id="work" className="section work-section" aria-labelledby="work-title">
       <div className="container">
-        <p className="eyebrow-label" data-reveal>2020 — 2026 · SELECTED PROJECTS</p>
-        <h2 id="work-title" className="section-title" data-reveal data-delay="1">Selected work<span>.</span></h2>
-        <p className="section-intro" data-reveal data-delay="2">Eight projects across public services, education and health—showing how I move from user requirements and design exploration to frontend delivery.</p>
-        <div className="work-grid">
-          {PROJECTS.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={index}
-              isSelected={selectedId === project.id}
-              onSelect={handleSelect}
-            />
-          ))}
+        <div className="section-heading">
+          <div><p className="eyebrow-label"><span className="eyebrow-dot" /> 2020 — 2026 · SELECTED PROJECTS</p><h2 id="work-title" className="section-title">Selected work<span>.</span></h2></div>
+          <p className="section-intro">A selection of public-sector platforms and SaaS products I've helped design and build — from understanding user needs to delivering responsive interfaces.</p>
         </div>
-        {selectedProject && (
-          <section
-            id="project-detail-panel"
-            className="project-detail"
-            ref={detailRef}
-            aria-labelledby="project-detail-title"
-            aria-live="polite"
-          >
-            <div className="project-detail__header">
-              <div>
-                <p className="eyebrow-label">{selectedProject.tag}</p>
-                <h3 id="project-detail-title">{selectedProject.title}</h3>
-              </div>
-              <button type="button" className="project-detail__close" onClick={() => returnToCard(selectedProject.id)} aria-label="Close project details">Close <span aria-hidden="true">×</span></button>
-            </div>
-            <div className="project-detail__grid">
-              <div><h4>Project context</h4><p>{selectedProject.story}</p></div>
-              <div><h4>Design contribution</h4><p>{selectedProject.design}</p></div>
-              <div><h4>Frontend contribution</h4><p>{selectedProject.uiCode}</p></div>
-              <div><h4>Outcome</h4><p>{selectedProject.impact}</p></div>
-            </div>
-            <div className="project-detail__stack">
-              <h4>Tools & technologies</h4>
-              <ul>{selectedProject.stack.map(technology => <li key={technology}>{technology}</li>)}</ul>
-            </div>
-          </section>
-        )}
+        <div className="work-grid">
+          {PROJECTS.map((project, index) => <ProjectCard key={project.id} project={project} index={index} onSelect={() => setSelectedProject(project)} artwork={<ProjectArtwork index={index} title={project.title} />} />)}
+        </div>
       </div>
+      <dialog ref={dialogRef} className="project-dialog" aria-labelledby="project-dialog-title" onClose={() => setSelectedProject(null)} onClick={event => { if (event.target === dialogRef.current) closeDialog(); }}>
+        {selectedProject && <div className="project-dialog__content">
+          <div className="project-dialog__top"><p className="eyebrow-label">PROJECT DETAILS · {selectedProject.tag.split('·')[0].trim()}</p><button type="button" className="project-dialog__close" onClick={closeDialog} aria-label="Close project details">×</button></div>
+          <h2 id="project-dialog-title">{selectedProject.title}</h2>
+          <p className="project-dialog__summary">{selectedProject.summary}</p>
+          <div className="project-dialog__grid">
+            <section><h3>Project context</h3><p>{selectedProject.story}</p></section>
+            <section><h3>Design contribution</h3><p>{selectedProject.design}</p></section>
+            <section><h3>Frontend contribution</h3><p>{selectedProject.uiCode}</p></section>
+            <section><h3>Outcome</h3><p>{selectedProject.impact}</p></section>
+          </div>
+          <div className="project-dialog__stack"><h3>Tools & technologies</h3><ul>{selectedProject.stack.map(item => <li key={item}>{item}</li>)}</ul></div>
+        </div>}
+      </dialog>
     </section>
   );
 }
