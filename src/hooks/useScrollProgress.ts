@@ -6,7 +6,7 @@ export function useScrollProgress() {
   const update=()=>{
    const max=document.documentElement.scrollHeight-window.innerHeight;
    setProgress(max>0?Math.min(Math.max(window.scrollY/max,0),1):0);
-   const ids=['work','skills','experience']; let current='';
+   const ids=['work','process','skills','experience','about']; let current='';
    for(const id of ids){const el=document.getElementById(id);if(el){const rect=el.getBoundingClientRect();if(rect.top<=window.innerHeight*.4&&rect.bottom>=120)current=id;}}
    setActiveSection(current);ticking=false;
   };
