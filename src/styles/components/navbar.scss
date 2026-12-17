@@ -147,6 +147,8 @@
 
 @include respond-below(sm) {
   .navbar { top: 0.5rem; }
+  .navbar__pill { width: calc(100vw - 1rem); max-width: 100%; overflow-x: auto; overflow-y: hidden; justify-content: flex-start; scrollbar-width: none; }
+  .navbar__pill::-webkit-scrollbar { display: none; }
   .navbar__group { gap: 0; }
   .navbar__group a { font-size: 0.7rem; }
   .navbar__theme-group { gap: 0; margin-left: 0; }
