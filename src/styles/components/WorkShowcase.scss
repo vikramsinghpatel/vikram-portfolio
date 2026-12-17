@@ -118,10 +118,8 @@
 }
 
 .project-dialog__devices {
- display: grid;
- grid-template-columns: minmax(0, 1fr) 170px;
- align-items: center;
- gap: clamp(1.25rem, 4vw, 2.5rem);
+ position: relative;
+ display: block;
  margin: 2rem auto 0;
  padding: .5rem .25rem 1rem;
 }
@@ -129,6 +127,19 @@
 .project-dialog__device {
  min-width: 0;
  margin: 0;
+}
+
+.project-dialog__device--laptop {
+ width: 100%;
+}
+
+.project-dialog__device--phone {
+ position: absolute;
+ z-index: 4;
+ top: 50%;
+ right: 2.5%;
+ width: 170px;
+ transform: translateY(-50%);
 }
 
 .project-dialog__device figcaption {
@@ -139,6 +150,14 @@
  letter-spacing: .08em;
  text-align: center;
  text-transform: uppercase;
+}
+
+.project-dialog__device--phone figcaption {
+ position: absolute;
+ right: 0;
+ bottom: calc(100% + .45rem);
+ left: 0;
+ margin: 0;
 }
 
 .device-laptop {
@@ -369,13 +388,13 @@
   min-height: 260px;
  }
 
- .project-dialog__devices {
-  grid-template-columns: minmax(0, 1fr) 125px;
-  gap: 1rem;
+ .project-dialog__device--phone {
+  right: 1.5%;
+  width: 125px;
  }
 
  .device-phone {
-  width: min(100%, 125px);
+  width: 100%;
   border-radius: 1.55rem;
  }
 
