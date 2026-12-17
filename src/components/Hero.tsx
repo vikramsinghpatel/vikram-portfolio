@@ -16,10 +16,6 @@ export function Hero() {
    </div>
    <div className="hero__profile">
     <div className="hero__portrait"><img src={profilePic} alt="Vikram Singh, Senior UI/UX Designer and Frontend Engineer" /></div>
-    <h2>Vikram Singh</h2>
-    <p className="hero__role">Senior UI/UX Designer &amp; Frontend Engineer</p>
-    <p className="hero__location"><span className="material-symbols-outlined" aria-hidden="true">location_on</span> Jaipur, Rajasthan, India</p>
-    <p className="hero__availability">Open to Hybrid UI/UX Design, Frontend Engineering &amp; Design Systems roles</p>
    </div>
   </div>
   <div className="container hero__highlights">{HIGHLIGHTS.map(item => <div className="hero__highlight" key={item.label}><div className="hero__highlight-heading"><strong>{item.value}</strong><span>{item.label}</span></div><p>{item.detail}</p></div>)}</div>
