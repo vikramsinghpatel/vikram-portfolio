@@ -1,14 +1,13 @@
 import type { ReactNode } from 'react';
 import profilePic from '../assets/vikram-profile_pic.jpeg';
 import '../styles/components/navbar.scss';
-
 export type Theme = 'light' | 'dark' | 'high-contrast';
 interface NavbarProps { theme: Theme; onThemeChange: (theme: Theme) => void; progress: number; activeSection: string; }
-const LINKS = [{ id: 'work', label: 'Work' }, { id: 'process', label: 'Process' }, { id: 'about', label: 'About' }, { id: 'experience', label: 'Experience' }, { id: 'education', label: 'Education' }];
+const LINKS = [{ id: 'work', label: 'Work' }, { id: 'process', label: 'Process' }, { id: 'skills', label: 'Skills' }, { id: 'experience', label: 'Experience' }, { id: 'about', label: 'About' }];
 const THEME_OPTIONS: { id: Theme; label: string; icon: ReactNode }[] = [
- { id: 'light', label: 'Light theme', icon: <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41-1.41" /></svg> },
- { id: 'dark', label: 'Dark theme', icon: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></svg> },
- { id: 'high-contrast', label: 'High-contrast theme', icon: <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 3v18a9 9 0 0 0 0-18Z" fill="currentColor" /></svg> },
+ { id: 'light', label: 'Light theme', icon: <span className="material-symbols-outlined" aria-hidden="true">light_mode</span> },
+ { id: 'dark', label: 'Dark theme', icon: <span className="material-symbols-outlined" aria-hidden="true">dark_mode</span> },
+ { id: 'high-contrast', label: 'High-contrast theme', icon: <span className="material-symbols-outlined" aria-hidden="true">contrast</span> },
 ];
 export function Navbar({ theme, onThemeChange, progress, activeSection }: NavbarProps) {
  return <header className="navbar"><nav aria-label="Primary navigation" className="navbar__pill">
