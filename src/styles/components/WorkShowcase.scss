@@ -120,8 +120,9 @@
 .project-dialog__devices {
  position: relative;
  display: block;
- margin: 2rem auto 0;
+ margin: 0rem auto 0;
  padding: .5rem .25rem 1rem;
+ width: 80%;
 }
 
 .project-dialog__device {
@@ -151,6 +152,7 @@
  text-align: center;
  text-transform: uppercase;
  visibility: hidden;
+ height: 0;
 }
 
 .project-dialog__device--phone figcaption {
@@ -160,6 +162,7 @@
  left: 0;
  margin: 0;
  visibility: hidden;
+ height: 0;
 }
 
 .device-laptop {
@@ -446,8 +449,8 @@
 .device-phone__screen{display:flex;flex-direction:column}
 .device-phone-browser{display:flex;width:100%;height:100%;min-height:0;flex-direction:column;overflow:hidden;background:#fff;font-family:Arial,sans-serif}
 .device-phone-status{position:relative;display:flex;height:25px;min-height:25px;flex:0 0 25px;align-items:center;justify-content:space-between;padding:0 8px 0 11px;background:#fff;color:#171717;font-size:9px;font-weight:700;line-height:1;letter-spacing:-.02em}
-.device-phone-status__time{display:block;min-width:27px;text-align:left;font-variant-numeric:tabular-nums}
-.device-phone-status__indicators{position:relative;z-index:4;display:flex;height:100%;flex:0 0 auto;align-items:center;justify-content:flex-end;gap:3px;padding-left:4px;background:#fff}
+.device-phone-status__time{display:block;min-width:27px;text-align:left;font-variant-numeric:tabular-nums;padding-left:4px}
+.device-phone-status__indicators{position:relative;z-index:4;display:flex;height:100%;flex:0 0 auto;align-items:center;justify-content:flex-end;gap:3px;padding-right:4px;background:#fff}
 .device-phone-status__cellular{display:block;width:10px;height:9px;flex:0 0 10px;fill:#171717}
 .device-phone-status__wifi{display:block;width:11px;height:10px;flex:0 0 11px;overflow:visible;fill:none;stroke:#171717;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .device-phone-status__wifi circle{fill:#171717;stroke:none}
