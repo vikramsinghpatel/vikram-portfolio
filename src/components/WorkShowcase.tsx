@@ -24,17 +24,11 @@ export function WorkShowcase() {
   };
 
   const handleSelect = (id: string) => {
-    setSelectedId(current => {
-      if (current === id) {
-        window.requestAnimationFrame(() => {
-          const card = document.getElementById(`project-card-${id}`);
-          card?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
-          card?.focus({ preventScroll: true });
-        });
-        return null;
-      }
-      return id;
-    });
+    if (selectedId === id) {
+      returnToCard(id);
+      return;
+    }
+    setSelectedId(id);
   };
 
   return (
@@ -69,7 +63,6 @@ export function WorkShowcase() {
               </div>
               <button type="button" className="project-detail__close" onClick={() => returnToCard(selectedProject.id)} aria-label="Close project details">Close <span aria-hidden="true">×</span></button>
             </div>
-            <p className="project-detail__summary">{selectedProject.summary}</p>
             <div className="project-detail__grid">
               <div><h4>Project context</h4><p>{selectedProject.story}</p></div>
               <div><h4>Design contribution</h4><p>{selectedProject.design}</p></div>
