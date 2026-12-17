@@ -18,7 +18,6 @@ export function ProjectCard({ project, index, isSelected, onSelect }: ProjectCar
       data-reveal
       data-delay={(index % 3) + 1}
       aria-expanded={isSelected}
-      aria-controls="project-detail-panel"
       onClick={() => onSelect(project.id)}
     >
       <span className="project-card__topline">
