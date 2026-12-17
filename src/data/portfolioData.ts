@@ -59,7 +59,7 @@ export const TECHNICAL_SKILLS: SkillGroup[] = [
     ],
   },
   {
-    category: "AI & Tools",
+    category: "Tools & Workflow",
     items: [
       "Cursor IDE",
       "AI-Assisted Coding",
@@ -93,7 +93,7 @@ export const PROJECTS: CaseStudy[] = [
     uiCode:
       "Built modular Salesforce LWC components using semantic HTML5, SLDS design tokens, and keyboard-first focus management with full screen-reader ARIA announcements.",
     impact:
-      "Part of the 5-portal US government suite serving 1M+ users with 100% WCAG 2.1 / 2.2 compliance across desktop and mobile browsers.",
+      "Part of a five-portal US government suite serving more than 1M users. Accessibility work followed WCAG 2.1 and 2.2 practices.",
   },
   {
     id: "mo-pro-licensing",
@@ -117,7 +117,7 @@ export const PROJECTS: CaseStudy[] = [
     uiCode:
       "Engineered reusable LWC templates with modular SCSS and clean REST API integration, ensuring consistent rendering and accessible tab order across complex forms.",
     impact:
-      "Scaled statewide professional licensing operations with zero-regression UI releases and significantly reduced manual processing overhead.",
+      "Contributed reusable licensing workflows and consistent UI patterns for statewide professional licensing services.",
   },
   {
     id: "ma-dese-sped",
@@ -140,7 +140,7 @@ export const PROJECTS: CaseStudy[] = [
     uiCode:
       "Authored semantic HTML5 form landmarks, ARIA-live regions, and keyboard-navigable data tables in Salesforce LWC tested against screen readers.",
     impact:
-      "Delivered fully compliant, screen-reader-verified education workflows across Massachusetts school districts.",
+      "Delivered education workflows designed with screen-reader accessibility and WCAG 2.1 / 2.2 practices in mind.",
   },
   {
     id: "vt-tvrs-vital-records",
@@ -179,7 +179,7 @@ export const PROJECTS: CaseStudy[] = [
     uiCode:
       "Developed reusable LWC UI components with disciplined SCSS breakpoints, keyboard focus traps for modals, and resilient cross-browser styling.",
     impact:
-      "Delivered a consistent, accessible citizen experience across high-traffic municipal service releases.",
+      "Contributed responsive municipal service interfaces with attention to accessibility and cross-device consistency.",
   },
   {
     id: "lernlupe-platform",
@@ -202,7 +202,7 @@ export const PROJECTS: CaseStudy[] = [
     uiCode:
       "Developed modular React.js UI components and SCSS stylesheets with verified cross-breakpoint layouts and cross-browser consistency prior to release.",
     impact:
-      "Delivered a stable, consistent UI layer across European market rollouts with zero cross-browser regressions.",
+      "Contributed shared responsive UI patterns and cross-browser consistency for European market rollouts.",
   },
   {
     id: "sa-health-covid",
@@ -226,14 +226,14 @@ export const PROJECTS: CaseStudy[] = [
     uiCode:
       "Engineered responsive Salesforce LWC components with strict semantic structure, fast rendering, and accessible form controls across devices.",
     impact:
-      "Enabled reliable, high-volume case tracking and public reporting with clear data hierarchy for health teams.",
+      "Contributed clear data hierarchy and responsive interfaces for public-health case tracking and reporting.",
   },
   {
     id: "in-sos-inbiz",
     tag: "MTX Group · Figma Prototyping, Angular & AI Workflows",
     title: "INBiz BSD Modernization",
     summary:
-      "Multi-step workflow prototyping, high-fidelity screen mockups, Angular template modernization, AI-assisted development in Cursor IDE, and REST API integration.",
+      "Multi-step workflow prototyping, high-fidelity screen mockups, Angular template modernization, and REST API integration.",
     stack: [
       "Figma",
       "Angular",
@@ -248,9 +248,9 @@ export const PROJECTS: CaseStudy[] = [
     design:
       "Built wireframes, interactive user flows, and clean screen mockups in Figma to simplify step grouping, error/empty states, and responsive breakpoints.",
     uiCode:
-      "Modernized modular Angular UI views using semantic HTML5/SCSS, AI-assisted coding and prompt engineering in Cursor IDE, and clean REST API integration.",
+      "Modernized modular Angular UI views using semantic HTML5/SCSS and clean REST API integration, working alongside backend teams.",
     impact:
-      "Eliminated multi-browser layout shifts, cut load time by up to 50%, and reduced screen delivery time by up to 60%.",
+      "Improved load time by up to 50% and reduced delivery time by up to 60%.",
   },
 ];
 
