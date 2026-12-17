@@ -17,7 +17,7 @@
 .expertise-list article h3 { margin: 0 0 0.55rem; color: var(--text-primary); font-size: 0.98rem; font-weight: 650; }
 .expertise-list article p { margin: 0; color: var(--text-secondary); font-size: 0.82rem; line-height: 1.7; }
 
-.experience-section { background: var(--bg-page); }
+.experience-section { background: transparent; }
 .experience-list { margin-top: 2rem; border-top: 1px solid var(--border-subtle); }
 .experience-item { display: grid; grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 6rem); padding: 2.2rem 0; border-bottom: 1px solid var(--border-subtle); }
 .experience-item__role h3 { margin: 0 0 0.35rem; color: var(--text-primary); font-size: 1.5rem; font-weight: 650; letter-spacing: -0.045em; }
