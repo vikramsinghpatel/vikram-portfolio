@@ -576,3 +576,145 @@
  object-position: top center;
  background: #fff;
 }
+
+
+/* iPhone-style status bar, browser controls and home indicator */
+.device-phone-browser {
+ position: relative;
+}
+
+.device-phone-status {
+ display: flex;
+ height: 23px;
+ min-height: 23px;
+ flex: 0 0 23px;
+ align-items: center;
+ justify-content: space-between;
+ padding: 1px 10px 0;
+ background: #fff;
+ color: #171717;
+ font-family: Arial, sans-serif;
+ font-size: 8px;
+ font-weight: 700;
+ letter-spacing: -.02em;
+}
+
+.device-phone-status__time {
+ min-width: 25px;
+}
+
+.device-phone-status__indicators {
+ display: flex;
+ align-items: center;
+ gap: 4px;
+ height: 100%;
+}
+
+.device-phone-status__signal {
+ display: flex;
+ height: 9px;
+ align-items: flex-end;
+ gap: 1px;
+}
+
+.device-phone-status__signal i {
+ display: block;
+ width: 2px;
+ border-radius: 1px 1px 0 0;
+ background: #171717;
+}
+.device-phone-status__signal i:nth-child(1) { height: 3px; }
+.device-phone-status__signal i:nth-child(2) { height: 5px; }
+.device-phone-status__signal i:nth-child(3) { height: 7px; }
+.device-phone-status__signal i:nth-child(4) { height: 9px; }
+
+.device-phone-status__wifi {
+ display: inline-flex;
+ width: 10px;
+ align-items: center;
+ justify-content: center;
+ font-size: 11px;
+ line-height: 1;
+ transform: rotate(-45deg);
+}
+
+.device-phone-status__battery {
+ position: relative;
+ display: block;
+ width: 15px;
+ height: 7px;
+ border: 1px solid #171717;
+ border-radius: 2px;
+ padding: 1px;
+}
+.device-phone-status__battery::after {
+ position: absolute;
+ top: 1px;
+ right: -3px;
+ width: 2px;
+ height: 3px;
+ border-radius: 0 1px 1px 0;
+ background: #171717;
+ content: "";
+}
+.device-phone-status__battery i {
+ display: block;
+ width: 72%;
+ height: 100%;
+ border-radius: 1px;
+ background: #171717;
+}
+
+.device-phone-browser__bottom {
+ display: flex;
+ height: 25px;
+ min-height: 25px;
+ flex: 0 0 25px;
+ align-items: center;
+ justify-content: space-around;
+ border-top: 1px solid #e6e6e6;
+ background: linear-gradient(180deg, #fafafa 0%, #f0f0f0 100%);
+ color: #555;
+ font-family: Arial, sans-serif;
+ font-size: 13px;
+ line-height: 1;
+}
+
+.device-phone-browser__back,
+.device-phone-browser__forward {
+ font-size: 19px;
+ font-weight: 400;
+}
+.device-phone-browser__forward { color: #aaa; }
+.device-phone-browser__share { font-size: 14px; font-weight: 700; }
+.device-phone-browser__tabs {
+ display: flex;
+ width: 11px;
+ height: 11px;
+ align-items: center;
+ justify-content: center;
+ border: 1px solid #666;
+ border-radius: 3px;
+ font-size: 8px;
+}
+.device-phone-browser__more {
+ font-size: 8px;
+ letter-spacing: 1px;
+}
+
+.device-phone-home {
+ display: flex;
+ height: 10px;
+ min-height: 10px;
+ flex: 0 0 10px;
+ align-items: center;
+ justify-content: center;
+ background: #fff;
+}
+.device-phone-home span {
+ display: block;
+ width: 35px;
+ height: 3px;
+ border-radius: 999px;
+ background: #171717;
+}
