@@ -1,273 +1,65 @@
 export interface CaseStudy {
   id: string;
-  tag: string;
+  category: string;
   title: string;
   summary: string;
-  stack: string[];
-  story: string;
+  contribution: string;
+  context: string;
   design: string;
-  uiCode: string;
-  impact: string;
+  development: string;
+  outcome: string;
+  projects?: string[];
+  stack: string[];
 }
-
-export interface ProcessStep {
-  step: string;
-  stage: "User Story" | "Design" | "UI Code";
-  title: string;
-  desc: string;
-}
-
-export interface SkillGroup {
-  category: string;
-  items: string[];
-}
-
-export const TECHNICAL_SKILLS: SkillGroup[] = [
-  {
-    category: "UI/UX Design",
-    items: [
-      "User Flows",
-      "Wireframing",
-      "Figma Mockups",
-      "Prototyping",
-      "Design Systems",
-      "Design Tokens",
-      "Responsive Design",
-    ],
-  },
-  {
-    category: "Accessibility",
-    items: [
-      "WCAG 2.1",
-      "WCAG 2.2",
-      "Semantic HTML",
-      "Keyboard Navigation",
-      "Screen Reader Support",
-    ],
-  },
-  {
-    category: "Frontend Engineering",
-    items: [
-      "HTML5",
-      "CSS3 / SCSS",
-      "JavaScript (ES6+)",
-      "Salesforce LWC",
-      "SLDS",
-      "React.js",
-      "Angular",
-      "REST APIs",
-    ],
-  },
-  {
-    category: "Tools & Workflow",
-    items: [
-      "Figma",
-      "Git",
-      "Bitbucket",
-    ],
-  },
-];
 
 export const PROJECTS: CaseStudy[] = [
   {
-    id: "nyc-mycity-childcare",
-    tag: "MTX Group · Figma Design, Salesforce LWC & WCAG 2.1/2.2",
-    title: "NYC MyCity Child Care",
-    summary:
-      "Streamlined municipal child-care assistance discovery and multi-step eligibility intake for New York City families with mobile-first Figma prototypes and accessible Salesforce LWC.",
-    stack: [
-      "Figma",
-      "Salesforce LWC",
-      "SLDS",
-      "HTML5",
-      "SCSS",
-      "ES6+",
-      "WCAG 2.1 / 2.2",
-    ],
-    story:
-      "Translated complex NYC household eligibility criteria and document checklists into a guided, mobile-first application journey for working parents.",
-    design:
-      "Designed step-by-step wireframes, interactive click-through prototypes, and high-contrast form states in Figma—defining clear progress indicators, inline validation, and save-and-resume flows.",
-    uiCode:
-      "Built modular Salesforce LWC components using semantic HTML5, SLDS design tokens, and keyboard-first focus management with full screen-reader ARIA announcements.",
-    impact:
-      "Part of a five-portal US government suite serving more than 1M users. Accessibility work followed WCAG 2.1 and 2.2 practices.",
-  },
-  {
-    id: "mo-pro-licensing",
-    tag: "MTX Group · Figma Prototyping, LWC & Design Systems",
-    title: "MO PRO (Missouri Professional Licensing)",
-    summary:
-      "End-to-end digital licensing workflows and reusable UI components enabling Missouri professionals to apply, renew, and track credentials online.",
-    stack: [
-      "Figma",
-      "Salesforce LWC",
-      "SLDS",
-      "HTML5",
-      "SCSS",
-      "REST APIs",
-      "WCAG 2.1 / 2.2",
-    ],
-    story:
-      "Mapped multi-board licensing rules, renewal cycles, and fee structures into unified applicant and reviewer workflows to replace paper-heavy processes.",
-    design:
-      "Created component variants, responsive dashboard wireframes, and interactive prototypes in Figma—standardizing status badges, upload drawers, and multi-step forms.",
-    uiCode:
-      "Engineered reusable LWC templates with modular SCSS and clean REST API integration, ensuring consistent rendering and accessible tab order across complex forms.",
-    impact:
-      "Contributed reusable licensing workflows and consistent UI patterns for statewide professional licensing services.",
-  },
-  {
-    id: "ma-dese-sped",
-    tag: "MTX Group · Screen-Reader Architecture & Salesforce LWC",
-    title: "MA DESE (Special Education Program)",
-    summary:
-      "Accessible educator and district reporting workflows engineered around complex form structures, dynamic data tables, and strict screen-reader rules.",
-    stack: [
-      "Figma",
-      "Salesforce LWC",
-      "Semantic HTML5",
-      "SCSS",
-      "ES6+",
-      "WCAG 2.1 / 2.2",
-    ],
-    story:
-      "Partnered with education program stakeholders to structure dense compliance questionnaires and district data grids without overwhelming users.",
-    design:
-      "Prototyped progressive disclosure patterns, accessible table headers, and clear error summary banners in Figma before engineering.",
-    uiCode:
-      "Authored semantic HTML5 form landmarks, ARIA-live regions, and keyboard-navigable data tables in Salesforce LWC tested against screen readers.",
-    impact:
-      "Delivered education workflows designed with screen-reader accessibility and WCAG 2.1 / 2.2 practices in mind.",
-  },
-  {
-    id: "vt-tvrs-vital-records",
-    tag: "MTX Group · Dashboard Visualization & Salesforce LWC",
-    title: "VT TVRS (Vermont Vital Records & Tracking)",
-    summary:
-      "Refactored data-heavy public-health and vital-records views to improve visual hierarchy, scanability, and cross-browser stability.",
-    stack: ["Figma", "Salesforce LWC", "SLDS", "HTML5", "CSS3 / SCSS", "ES6+"],
-    story:
-      "Reorganized high-density public-health tracking screens where staff needed rapid status filtering and zero-latency record verification.",
-    design:
-      "Redesigned information hierarchy, card density, and filter controls in Figma—creating high-contrast mockups tailored for extended daily operational use.",
-    uiCode:
-      "Refactored LWC view layers with clean SCSS grid architecture and modular JavaScript to eliminate layout shifts and speed up daily workflows.",
-    impact:
-      "Improved visual clarity and operational speed for state public-health monitors and vital-records staff.",
-  },
-  {
-    id: "nyc-dcas-portal",
-    tag: "MTX Group · Municipal Portal UX & Salesforce LWC",
-    title: "NYC DCAS (Citywide Administrative Services)",
-    summary:
-      "Responsive municipal workforce and civil-service portal components built for high-volume public access and cross-device consistency.",
-    stack: [
-      "Figma",
-      "Salesforce LWC",
-      "SLDS",
-      "HTML5",
-      "SCSS",
-      "WCAG 2.1 / 2.2",
-    ],
-    story:
-      "Unified fragmented civil-service candidate journeys into predictable, mobile-ready self-service screens for New York City applicants.",
-    design:
-      "Produced responsive Figma wireframes and high-fidelity UI mockups aligned with NYC municipal accessibility and typography guidelines.",
-    uiCode:
-      "Developed reusable LWC UI components with disciplined SCSS breakpoints, keyboard focus traps for modals, and resilient cross-browser styling.",
-    impact:
-      "Contributed responsive municipal service interfaces with attention to accessibility and cross-device consistency.",
-  },
-  {
-    id: "lernlupe-platform",
-    tag: "Arcadix Infotech · Figma Design & React SaaS UI",
-    title: "Lernlupe",
-    summary:
-      "Figma mockups, responsive HTML5/SCSS layouts, and reusable React.js components for European educational assessment rollouts.",
-    stack: [
-      "Figma",
-      "React.js",
-      "HTML5",
-      "CSS3 / SCSS",
-      "ES6+",
-      "Responsive Design",
-    ],
-    story:
-      "Mapped classroom and student assessment workflows from product requirements for an international EdTech SaaS platform scaling across European browsers and tablets.",
-    design:
-      "Established shared responsive layout patterns and high-fidelity Figma mockups with product designers to keep UI consistent across desktop, tablet, and mobile breakpoints.",
-    uiCode:
-      "Developed modular React.js UI components and SCSS stylesheets with verified cross-breakpoint layouts and cross-browser consistency prior to release.",
-    impact:
-      "Contributed shared responsive UI patterns and cross-browser consistency for European market rollouts.",
-  },
-  {
-    id: "sa-health-covid",
-    tag: "MTX Group · Rapid Public-Health UI & Salesforce LWC",
-    title: "SA Health – COVID Case Tracking",
-    summary:
-      "High-clarity case tracking, contact-tracing intake, and public-health monitoring interfaces designed for rapid deployment under peak demand.",
-    stack: [
-      "Figma",
-      "Salesforce LWC",
-      "SLDS",
-      "HTML5",
-      "SCSS",
-      "ES6+",
-      "WCAG 2.1 / 2.2",
-    ],
-    story:
-      "Translated urgent public-health reporting and case-management requirements into intuitive, low-friction intake and triage screens.",
-    design:
-      "Rapidly prototyped high-contrast triage dashboards, timeline views, and mobile citizen check-in screens in Figma for immediate stakeholder validation.",
-    uiCode:
-      "Engineered responsive Salesforce LWC components with strict semantic structure, fast rendering, and accessible form controls across devices.",
-    impact:
-      "Contributed clear data hierarchy and responsive interfaces for public-health case tracking and reporting.",
+    id: "us-government-portals",
+    category: "Public sector · MTX Group",
+    title: "US Government Portals",
+    summary: "Digital services across five US government platforms, designed and developed for large, diverse public audiences.",
+    contribution: "User flows · Figma UI · Salesforce LWC",
+    context: "Contributed to five public-sector portals: VT TVRS, MA DESE, MO PRO, NYC MyCity and NYC DCAS.",
+    design: "Worked on user flows, wireframes, Figma mockups and prototypes, translating requirements into clear interface experiences.",
+    development: "Built and refined frontend interfaces, including reusable Salesforce Lightning Web Components using SLDS.",
+    outcome: "The portal portfolio serves more than 1 million users. Built 30+ reusable LWC components and applied WCAG 2.1/2.2 accessibility practices.",
+    projects: ["VT TVRS", "MA DESE", "MO PRO", "NYC MyCity", "NYC DCAS"],
+    stack: ["Figma", "Salesforce LWC", "SLDS", "HTML", "SCSS", "JavaScript"],
   },
   {
     id: "in-sos-inbiz",
-    tag: "MTX Group · Figma Prototyping & Angular",
-    title: "INBiz BSD Modernization",
-    summary:
-      "Multi-step workflow prototyping, high-fidelity screen mockups, Angular template modernization, and REST API integration.",
-    stack: [
-      "Figma",
-      "Angular",
-      "HTML5",
-      "SCSS",
-      "ES6+",
-      "REST APIs",
-    ],
-    story:
-      "Analyzed multi-step Indiana Secretary of State business registration user stories where dense screens suffered from multi-browser layout shifts and slow rendering.",
-    design:
-      "Built wireframes, interactive user flows, and clean screen mockups in Figma to simplify step grouping, error/empty states, and responsive breakpoints.",
-    uiCode:
-      "Modernized modular Angular UI views using semantic HTML5/SCSS and clean REST API integration, working alongside backend teams.",
-    impact:
-      "Improved load time by up to 50% and reduced delivery time by up to 60%.",
-  },
-];
-
-export const PROCESS_STEPS: ProcessStep[] = [
-  {
-    step: "01",
-    stage: "User Story",
-    title: "Requirements & Flow Mapping",
-    desc: "Break down product requirements and acceptance criteria—mapping user flows, edge cases, validation states, and responsive breakpoints upfront.",
+    category: "Government service · MTX Group",
+    title: "IN SOS InBiz",
+    summary: "Modernisation of Indiana Secretary of State business services using Angular.",
+    contribution: "Figma wireframes · UI modernisation · Angular",
+    context: "Worked on modernising IN SOS InBiz screens, translating requirements into clearer screen layouts and frontend implementation.",
+    design: "Created user flows, wireframes and screen mockups to structure the updated experience.",
+    development: "Modernised interface screens using Angular and collaborated with backend and QA teams on integration and cross-browser fixes.",
+    outcome: "Improved load time by up to 50% and reduced delivery time by up to 60%.",
+    stack: ["Figma", "Angular", "HTML", "SCSS", "REST APIs"],
   },
   {
-    step: "02",
-    stage: "Design",
-    title: "Wireframes, Prototypes & Mockups",
-    desc: "Design user flows, wireframes, clickable prototypes, and high-fidelity UI mockups in Figma with reusable component variants and SLDS/custom tokens.",
+    id: "lernlupe",
+    category: "Education SaaS · Arcadix Infotech",
+    title: "Lernlupe",
+    summary: "Responsive education SaaS interfaces developed for European markets.",
+    contribution: "Figma mockups · Responsive UI · React",
+    context: "Worked on Lernlupe, an education SaaS product serving European markets.",
+    design: "Created Figma mockups from product requirements and helped establish shared responsive layout patterns.",
+    development: "Built responsive HTML, SCSS and React.js components, checking layouts across breakpoints and browsers.",
+    outcome: "Contributed reusable interface patterns and consistent responsive behaviour across the product.",
+    stack: ["Figma", "React", "HTML", "SCSS", "JavaScript"],
   },
   {
-    step: "03",
-    stage: "UI Code",
-    title: "Semantic, Accessible Components",
-    desc: "Translate Figma designs into semantic HTML5, modular SCSS, and WCAG 2.1/2.2-accessible UI components across Salesforce LWC, Angular, or React.",
+    id: "sa-health",
+    category: "Public health · MTX Group",
+    title: "SA Health — COVID Case Tracking",
+    summary: "Public-health case tracking interfaces developed during the COVID response.",
+    contribution: "UI/UX design · Salesforce LWC",
+    context: "Contributed to a public-health case tracking project as part of the MTX team.",
+    design: "Worked on interface design and user experience for case tracking workflows.",
+    development: "Contributed to frontend implementation using Salesforce Lightning Web Components.",
+    outcome: "Delivered as part of the team's public-health digital service work.",
+    stack: ["Figma", "Salesforce LWC", "SLDS", "HTML", "SCSS"],
   },
 ];
