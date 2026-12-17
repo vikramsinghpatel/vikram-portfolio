@@ -11,7 +11,7 @@ img,svg{display:block;max-width:100%}ul,ol{padding:0}#root{min-height:100vh}
 .section{position:relative;padding:clamp(4.5rem,8vw,7.5rem) 0;scroll-margin-top:6rem}
 .eyebrow-label{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 .9rem;color:var(--text-secondary);font-size:.68rem;font-weight:750;letter-spacing:.13em;line-height:1.5;text-transform:uppercase}
 .section-heading{display:block;max-width:780px;margin-bottom:2.5rem}
-.section-title{margin:0;color:var(--text-primary);font-size:3rem;font-weight:700;letter-spacing:-.06em;line-height:1.06}
+.section-title{margin:0;color:var(--text-primary);font-size:3.5rem;font-weight:700;letter-spacing:-.06em;line-height:1.06}
 .section-title span{color:var(--text-secondary)}
 .section-intro{max-width:660px;margin:1rem 0 0;color:var(--text-secondary);font-size:.98rem;line-height:1.75}
 .button{display:inline-flex;min-height:48px;align-items:center;justify-content:center;gap:1.1rem;padding:.65rem 1.15rem;border:1px solid transparent;border-radius:.65rem;font-size:.86rem;font-weight:700;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
@@ -19,5 +19,5 @@ img,svg{display:block;max-width:100%}ul,ol{padding:0}#root{min-height:100vh}
 .button--primary{background:var(--text-primary);color:var(--bg-surface)}.button--primary:hover{background:var(--text-secondary)}
 .button--secondary{border-color:var(--border-subtle);background:var(--bg-surface);color:var(--text-primary)}
 .text-link{display:inline-flex;align-items:center;gap:.65rem;color:var(--text-primary);font-size:.9rem;font-weight:650;text-decoration:none}
-@media(max-width:760px){.section-title{font-size:2.25rem}.container{width:min(100% - 2rem,$max-width)}.section{padding-block:4.25rem}.section-heading{margin-bottom:2rem}.section-intro{margin-top:.85rem}}
+@media(max-width:760px){.container{width:min(100% - 2rem,$max-width)}.section{padding-block:4.25rem}.section-heading{margin-bottom:2rem}.section-intro{margin-top:.85rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
