@@ -1,6 +1,6 @@
 @use '../base/tokens' as *;
-.project-card{min-width:0;min-height:265px;border:1px solid var(--border-subtle);border-radius:1rem;background:var(--bg-surface);box-shadow:0 3px 14px rgba(15,23,42,.035);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
-.project-card:hover{transform:translateY(-4px);border-color:var(--text-secondary);box-shadow:0 16px 36px rgba(15,23,42,.09)}
+ .project-card{min-width:0;min-height:265px;border:1px solid var(--border-subtle);border-radius:1rem;background:var(--bg-surface);box-shadow:0 10px 30px rgba(15,23,42,.075);backdrop-filter:blur(14px);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.project-card:hover{transform:translateY(-6px) scale(1.008);border-color:var(--text-secondary);box-shadow:0 16px 36px rgba(15,23,42,.09)}
 .project-card__button{display:flex;width:100%;height:100%;min-height:265px;flex-direction:column;align-items:stretch;padding:1.45rem 1.55rem;border:0;border-radius:inherit;background:transparent;color:inherit;text-align:left;cursor:pointer}
 .project-card__topline{display:flex;align-items:center;gap:.75rem}.project-card__number{display:grid;width:2rem;height:2rem;flex:0 0 2rem;place-items:center;border-radius:.65rem;background:var(--bg-subtle);color:var(--text-primary);font-size:.72rem;font-weight:700}
 .project-card__meta{color:var(--text-secondary);font-size:.67rem;font-weight:650;letter-spacing:.07em;text-transform:uppercase}
