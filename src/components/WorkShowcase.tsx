@@ -62,14 +62,22 @@ export function WorkShowcase() {
     </div>
     <h2 id="project-dialog-title">{selectedProject.title}</h2>
     <p className="project-dialog__summary">{selectedProject.summary}</p>
-    {selectedProject.screenshots && <div className="project-dialog__screenshots" aria-label={`${selectedProject.title} screenshots`}>
-     <figure className="project-dialog__screenshot project-dialog__screenshot--desktop">
-      <figcaption>Desktop view</figcaption>
-      <img src={selectedProject.screenshots.desktop} alt={`${selectedProject.title} website shown on desktop`} loading="lazy" decoding="async" />
+    {selectedProject.screenshots && <div className="project-dialog__devices" aria-label={`${selectedProject.title} responsive website previews`}>
+     <figure className="project-dialog__device project-dialog__device--laptop">
+      <figcaption>Desktop experience</figcaption>
+      <div className="device-laptop">
+       <div className="device-laptop__screen">
+        <img src={selectedProject.screenshots.desktop} alt={`${selectedProject.title} displayed on a laptop screen`} loading="lazy" decoding="async" />
+       </div>
+      </div>
      </figure>
-     <figure className="project-dialog__screenshot project-dialog__screenshot--mobile">
-      <figcaption>Mobile view</figcaption>
-      <img src={selectedProject.screenshots.mobile} alt={`${selectedProject.title} website shown on mobile`} loading="lazy" decoding="async" />
+     <figure className="project-dialog__device project-dialog__device--phone">
+      <figcaption>Mobile experience</figcaption>
+      <div className="device-phone">
+       <div className="device-phone__screen">
+        <img src={selectedProject.screenshots.mobile} alt={`${selectedProject.title} displayed on a phone screen`} loading="lazy" decoding="async" />
+       </div>
+      </div>
      </figure>
     </div>}
     <div className="project-dialog__grid">
