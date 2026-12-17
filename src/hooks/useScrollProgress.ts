@@ -13,7 +13,7 @@ export function useScrollProgress() {
       const pct = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
       setProgress(pct);
 
-      const sectionIds = ['work', 'process', 'about', 'experience'];
+      const sectionIds = ['work', 'process', 'about', 'experience', 'contact'];
       let currentSection = '';
       for (const id of sectionIds) {
         const el = document.getElementById(id);
