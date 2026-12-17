@@ -2,8 +2,8 @@ import profilePic from '../assets/vikram-profile_pic.jpeg';
 import '../styles/components/hero.scss';
 const HIGHLIGHTS = [
  { value: '6.5+', label: 'Years', detail: 'Figma prototypes, HTML/SCSS & JavaScript' },
- { value: '1M+', label: 'Users', detail: 'Enterprise LWC, Angular & React UI' },
- { value: '30+', label: 'Components', detail: 'Reusable components built with WCAG practices' },
+ { value: '100,000+', label: 'Users', detail: 'Enterprise LWC, Angular & React UI' },
+ { value: '30+', label: 'Components', detail: 'WCAG 2.1 / 2.2 practices' },
 ];
 export function Hero() {
  return <section className="hero" id="home" aria-labelledby="hero-title">
