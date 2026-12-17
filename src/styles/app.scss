@@ -52,7 +52,7 @@
   overflow: hidden;
   background: var(--bg-inverted);
   color: var(--text-inverted);
-  padding: 6rem 0;
+  padding: clamp(4rem, 8vw, 6rem) 0;
   scroll-margin-top: 4.5rem;
 
   &__watermark {
@@ -73,7 +73,7 @@
     z-index: 2;
     display: grid;
     grid-template-columns: 1fr;
-    gap: $space-xl;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
 
     @include respond(lg) {
       grid-template-columns: 1.15fr 0.85fr;
@@ -224,7 +224,7 @@
   }
 }
 
-.experience-cta {
+.education-cta {
   margin-top: $space-lg;
 }
 
@@ -321,3 +321,6 @@
     &:focus-visible { outline: 2px solid #ffffff; outline-offset: 4px; }
   }
 }
+
+.education-section { padding-bottom: $space-xl; }
+@media (prefers-reduced-motion: reduce) { .process-card { transition: none; } .process-card:hover { transform: none; } }
