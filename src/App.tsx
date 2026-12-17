@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Navbar, type Theme } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { WorkShowcase } from './components/WorkShowcase';
-import { TECHNICAL_SKILLS } from './data/portfolioData';
 import { useScrollProgress } from './hooks/useScrollProgress';
 import './styles/global.scss';
 import './styles/app.scss';
@@ -14,6 +13,8 @@ const PROCESS = [
   { number: '04', title: 'Build', text: 'Translate designs into responsive, semantic and reusable frontend components.' },
   { number: '05', title: 'Refine', text: 'Review accessibility, responsive behaviour, browser consistency and implementation details.' },
 ];
+
+const TECH_STACK = ['Figma', 'HTML5', 'SCSS', 'JavaScript', 'React', 'Angular', 'Salesforce LWC', 'SLDS'];
 
 const EXPERTISE = [
   { icon: '✳', title: 'UI/UX Design', description: 'User flows, wireframes, Figma mockups, prototyping and responsive design.' },
@@ -79,7 +80,7 @@ export function App() {
             </div>
             <div className="skills-strip">
               <span>TOOLS & TECHNOLOGIES</span>
-              <div>{TECHNICAL_SKILLS.flatMap(group => group.items).filter((item, index, items) => items.indexOf(item) === index).map(item => <span key={item}>{item}</span>)}</div>
+              <div>{TECH_STACK.map(item => <span key={item}>{item}</span>)}</div>
             </div>
           </div>
         </section>
