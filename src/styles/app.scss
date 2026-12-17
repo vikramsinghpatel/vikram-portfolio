@@ -2,6 +2,7 @@
 @use './base/mixins' as *;
 
 .process-grid {
+  list-style: none;
   display: grid;
   grid-template-columns: 1fr;
   gap: $space-md;
