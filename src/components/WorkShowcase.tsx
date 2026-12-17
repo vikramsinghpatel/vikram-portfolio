@@ -64,21 +64,19 @@ export function WorkShowcase() {
     <p className="project-dialog__summary">{selectedProject.summary}</p>
     {selectedProject.screenshots && <div className="project-dialog__devices" aria-label={`${selectedProject.title} responsive website previews`}>
      <figure className="project-dialog__device project-dialog__device--laptop">
-      <figcaption>MacBook Air M5</figcaption>
       <div className="device-laptop">
        <div className="device-laptop__display">
         <div className="device-laptop__screen">
-         <img src={selectedProject.screenshots.desktop} alt={`${selectedProject.title} displayed on a MacBook Air screen`} loading="lazy" decoding="async" />
+         <img src={selectedProject.screenshots.desktop} alt={`${selectedProject.title} desktop website preview`} loading="lazy" decoding="async" />
         </div>
        </div>
        <div className="device-laptop__base"><span className="device-laptop__trackpad" /></div>
       </div>
      </figure>
      <figure className="project-dialog__device project-dialog__device--phone">
-      <figcaption>iPhone 17</figcaption>
       <div className="device-phone">
        <div className="device-phone__screen">
-        <img src={selectedProject.screenshots.mobile} alt={`${selectedProject.title} displayed on a phone screen`} loading="lazy" decoding="async" />
+        <img src={selectedProject.screenshots.mobile} alt={`${selectedProject.title} mobile website preview`} loading="lazy" decoding="async" />
        </div>
       </div>
      </figure>
