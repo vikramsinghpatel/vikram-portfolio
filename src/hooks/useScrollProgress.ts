@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react';
 export function useScrollProgress() {
   const [progress, setProgress] = useState(0);
   const [activeSection, setActiveSection] = useState<string>('');
-  const [activeStep, setActiveStep] = useState<number>(0);
 
   useEffect(() => {
     let ticking = false;
@@ -14,8 +13,7 @@ export function useScrollProgress() {
       const pct = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
       setProgress(pct);
 
-      // Scroll-spy for top navbar links
-      const sectionIds = ['work', 'process', 'skills', 'experience', 'about'];
+      const sectionIds = ['work', 'process', 'about', 'experience'];
       let currentSection = '';
       for (const id of sectionIds) {
         const el = document.getElementById(id);
@@ -27,21 +25,6 @@ export function useScrollProgress() {
         }
       }
       setActiveSection(currentSection);
-
-      // Workflow step progress inside #process
-      const processEl = document.getElementById('process');
-      if (processEl) {
-        const rect = processEl.getBoundingClientRect();
-        const triggerPoint = window.innerHeight * 0.6;
-        if (rect.top > triggerPoint) {
-          setActiveStep(0);
-        } else if (rect.bottom < window.innerHeight * 0.35) {
-          setActiveStep(2);
-        } else {
-          const ratio = (triggerPoint - rect.top) / Math.max(rect.height, 1);
-          setActiveStep(ratio < 0.33 ? 0 : ratio < 0.66 ? 1 : 2);
-        }
-      }
 
       ticking = false;
     };
@@ -63,5 +46,5 @@ export function useScrollProgress() {
     };
   }, []);
 
-  return { progress, activeSection, activeStep };
+  return { progress, activeSection };
 }

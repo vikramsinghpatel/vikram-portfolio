@@ -4,135 +4,166 @@ interface CaseStudyPreviewProps {
   projectId: string;
 }
 
+interface PreviewSpec {
+  ariaLabel: string;
+  wfBadge: string;
+  uiBadge: string;
+  topbarTitle: string;
+  pillText: string;
+  stat1Title: string;
+  stat1Sub: string;
+  stat2Title: string;
+  stat2Sub: string;
+  caption: string;
+}
+
+const PREVIEW_SPECS: Record<string, PreviewSpec> = {
+  'nyc-mycity-childcare': {
+    ariaLabel: 'Sanitized UI blueprint of NYC MyCity Child Care eligibility intake',
+    wfBadge: '01 · Figma Mobile-First Flow',
+    uiBadge: '02 · Accessible LWC + SLDS',
+    topbarTitle: 'Child Care Eligibility Intake',
+    pillText: 'WCAG 2.1 / 2.2 Ready',
+    stat1Title: 'Guided Multi-Step Form',
+    stat1Sub: 'Clear household rules & inline ARIA validation',
+    stat2Title: 'Save & Resume States',
+    stat2Sub: 'Mobile-first SLDS tokens & keyboard focus flow',
+    caption:
+      'Sanitized architectural representation: Figma wireframes & interactive prototypes translated into SLDS tokens and accessible Salesforce LWC.',
+  },
+  'mo-pro-licensing': {
+    ariaLabel: 'Sanitized UI blueprint of Missouri Professional Licensing portal',
+    wfBadge: '01 · Figma Component Variants',
+    uiBadge: '02 · Reusable LWC Templates',
+    topbarTitle: 'Professional License Renewal',
+    pillText: '30+ LWC Components',
+    stat1Title: 'Unified Credential Dashboard',
+    stat1Sub: 'Standardized status badges & document drawers',
+    stat2Title: 'REST API UI Integration',
+    stat2Sub: 'Zero-regression state licensing workflows',
+    caption:
+      'Sanitized architectural representation: Figma component variants & prototypes engineered into scalable Salesforce LWC licensing screens.',
+  },
+  'ma-dese-sped': {
+    ariaLabel: 'Sanitized UI blueprint of MA DESE Special Education forms and tables',
+    wfBadge: '01 · Figma Form & Table Specs',
+    uiBadge: '02 · Screen-Reader Semantic UI',
+    topbarTitle: 'District Compliance Matrix',
+    pillText: 'Screen-Reader Verified',
+    stat1Title: 'Semantic Data Grids',
+    stat1Sub: 'Accessible headers, landmarks & keyboard navigation',
+    stat2Title: 'ARIA-Live Validation',
+    stat2Sub: 'Structured error summaries for complex questionnaires',
+    caption:
+      'Sanitized architectural representation: Figma progressive-disclosure layouts built with strict WCAG screen-reader semantics.',
+  },
+  'vt-tvrs-vital-records': {
+    ariaLabel: 'Sanitized UI blueprint of Vermont Vital Records tracking views',
+    wfBadge: '01 · Figma Density & Hierarchy',
+    uiBadge: '02 · Refactored LWC + SCSS',
+    topbarTitle: 'Vital Records Registry View',
+    pillText: 'High-Clarity Hierarchy',
+    stat1Title: 'Scan-Optimized Layout',
+    stat1Sub: 'Streamlined filter controls & record status cards',
+    stat2Title: 'Zero-Shift SCSS Grid',
+    stat2Sub: 'Cross-browser stability for daily public-health ops',
+    caption:
+      'Sanitized architectural representation: Figma information-architecture mockups translated into crisp, fast-scanning LWC views.',
+  },
+  'nyc-dcas-portal': {
+    ariaLabel: 'Sanitized UI blueprint of NYC DCAS civil service portal',
+    wfBadge: '01 · Figma Responsive Breakpoints',
+    uiBadge: '02 · Municipal LWC + SLDS',
+    topbarTitle: 'Civil Service Candidate Portal',
+    pillText: 'Cross-Device Ready',
+    stat1Title: 'Self-Service Application Flow',
+    stat1Sub: 'Consistent responsive grids across mobile & desktop',
+    stat2Title: 'Accessible Dialogs & Focus',
+    stat2Sub: 'Strict municipal WCAG & keyboard compliance',
+    caption:
+      'Sanitized architectural representation: Responsive Figma prototypes built into high-traffic NYC municipal LWC interfaces.',
+  },
+  'lernlupe-platform': {
+    ariaLabel: 'Sanitized UI blueprint of Lernlupe React component library',
+    wfBadge: '01 · Figma Prototype & Mockup',
+    uiBadge: '02 · React JSX + Responsive CSS',
+    topbarTitle: 'Classroom Module Card',
+    pillText: 'Cross-Breakpoint Verified',
+    stat1Title: 'Tokenized Spacing & Type',
+    stat1Sub: 'Pixel-accurate Figma-to-React execution',
+    stat2Title: 'Cross-Browser Parity',
+    stat2Sub: 'Consistent desktop, tablet & mobile European rollouts',
+    caption:
+      'Sanitized architectural representation: Figma wireframes, prototypes & mockups built into reusable React UI components and responsive SCSS grids.',
+  },
+  'sa-health-covid': {
+    ariaLabel: 'Sanitized UI blueprint of SA Health COVID Case Tracking interface',
+    wfBadge: '01 · Figma Rapid Triage Flows',
+    uiBadge: '02 · High-Contrast LWC UI',
+    topbarTitle: 'Case Triage & Contact Timeline',
+    pillText: 'Rapid Deployment UI',
+    stat1Title: 'Low-Friction Intake Screens',
+    stat1Sub: 'Clear status hierarchy for health monitoring teams',
+    stat2Title: 'Mobile & Desktop Parity',
+    stat2Sub: 'Accessible form controls under peak traffic',
+    caption:
+      'Sanitized architectural representation: Rapid Figma triage prototypes translated into resilient, accessible Salesforce LWC views.',
+  },
+  'in-sos-inbiz': {
+    ariaLabel: 'Sanitized UI blueprint of INBiz BSD Modernization',
+    wfBadge: '01 · Figma Flow & Screen Mockup',
+    uiBadge: '02 · Angular + Cursor IDE',
+    topbarTitle: 'Entity Filing Dashboard',
+    pillText: '-50% Load · -60% Build',
+    stat1Title: 'Modular SCSS Grid',
+    stat1Sub: 'Eliminated cross-browser layout shifts',
+    stat2Title: 'REST API Integration',
+    stat2Sub: 'Clean presentation & data state separation',
+    caption:
+      'Sanitized architectural representation: Figma prototypes & screen mockups refactored into responsive Angular view templates and modular SCSS.',
+  },
+};
+
 export function CaseStudyPreview({ projectId }: CaseStudyPreviewProps) {
-  if (projectId === 'salesforce-lwc-portals') {
-    return (
-      <figure className="cs-preview" aria-label="Sanitized UI blueprint of multi-step citizen intake portal">
-        <div className="cs-preview__grid">
-          {/* Left: Figma Wireframe & Prototype */}
-          <div className="cs-preview__pane cs-preview__pane--wireframe">
-            <span className="cs-preview__badge">01 · Figma Wireframe &amp; Prototype</span>
-            <div className="cs-wf-stepper">
-              <span className="is-done" />
-              <span className="is-active" />
-              <span />
-            </div>
-            <div className="cs-wf-block cs-wf-block--title" />
-            <div className="cs-wf-row">
-              <div className="cs-wf-input" />
-              <div className="cs-wf-input" />
-            </div>
-            <div className="cs-wf-input cs-wf-input--full" />
-            <div className="cs-wf-actions">
-              <div className="cs-wf-btn" />
-              <div className="cs-wf-btn cs-wf-btn--primary" />
-            </div>
-          </div>
-
-          {/* Right: Accessible LWC / SLDS UI */}
-          <div className="cs-preview__pane cs-preview__pane--ui">
-            <span className="cs-preview__badge">02 · Accessible LWC + SLDS UI</span>
-            <div className="cs-ui-stepper">
-              <span className="cs-ui-step is-done">✓ Eligibility</span>
-              <span className="cs-ui-step is-active">2. Applicant Info</span>
-              <span className="cs-ui-step">3. Review</span>
-            </div>
-            <div className="cs-ui-field">
-              <label>Primary Applicant Name *</label>
-              <div className="cs-ui-control is-focused">Focused · ARIA Described</div>
-            </div>
-            <div className="cs-ui-field">
-              <label>Validation State</label>
-              <div className="cs-ui-control is-error">Inline WCAG 2.1 / 2.2 Error Hint</div>
-            </div>
-            <div className="cs-ui-footer">
-              <span className="cs-ui-pill">Keyboard Tab Ready</span>
-              <span className="cs-ui-cta">Continue →</span>
-            </div>
-          </div>
-        </div>
-        <figcaption className="cs-preview__caption">
-          Sanitized architectural representation: Figma wireframes &amp; interactive prototypes translated into SLDS tokens, LWC, and WCAG 2.1 / 2.2 focus &amp; error semantics.
-        </figcaption>
-      </figure>
-    );
-  }
-
-  if (projectId === 'in-sos-inbiz') {
-    return (
-      <figure className="cs-preview" aria-label="Sanitized UI blueprint of business portal layout modernization">
-        <div className="cs-preview__grid">
-          <div className="cs-preview__pane cs-preview__pane--wireframe">
-            <span className="cs-preview__badge">01 · Figma Flow &amp; Screen Mockup</span>
-            <div className="cs-wf-header" />
-            <div className="cs-wf-split">
-              <div className="cs-wf-sidebar" />
-              <div className="cs-wf-main">
-                <div className="cs-wf-card" />
-                <div className="cs-wf-card" />
-              </div>
-            </div>
-          </div>
-
-          <div className="cs-preview__pane cs-preview__pane--ui">
-            <span className="cs-preview__badge">02 · Angular + SCSS UI</span>
-            <div className="cs-ui-topbar">
-              <span>Entity Filing Dashboard</span>
-              <span className="cs-ui-pill">Zero CLS · +50% Speed</span>
-            </div>
-            <div className="cs-ui-cards">
-              <div className="cs-ui-stat">
-                <strong>Modular SCSS Grid</strong>
-                <span>Eliminated cross-browser layout shifts</span>
-              </div>
-              <div className="cs-ui-stat">
-                <strong>REST API Integration</strong>
-                <span>Clean presentation &amp; data state separation</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <figcaption className="cs-preview__caption">
-          Sanitized architectural representation: Figma prototypes &amp; screen mockups refactored into responsive Angular view templates and modular SCSS.
-        </figcaption>
-      </figure>
-    );
-  }
+  const spec = PREVIEW_SPECS[projectId] ?? PREVIEW_SPECS['nyc-mycity-childcare'];
 
   return (
-    <figure className="cs-preview" aria-label="Sanitized UI blueprint of Lernlupe React component library">
+    <figure className="cs-preview" aria-label={spec.ariaLabel}>
       <div className="cs-preview__grid">
         <div className="cs-preview__pane cs-preview__pane--wireframe">
-          <span className="cs-preview__badge">01 · Figma Prototype &amp; Mockup</span>
+          <span className="cs-preview__badge">{spec.wfBadge}</span>
+          <div className="cs-wf-stepper">
+            <span className="is-done" />
+            <span className="is-active" />
+            <span />
+          </div>
           <div className="cs-wf-block cs-wf-block--title" />
           <div className="cs-wf-row">
-            <div className="cs-wf-card" />
-            <div className="cs-wf-card" />
+            <div className="cs-wf-input" />
+            <div className="cs-wf-input" />
           </div>
           <div className="cs-wf-input cs-wf-input--full" />
         </div>
 
         <div className="cs-preview__pane cs-preview__pane--ui">
-          <span className="cs-preview__badge">02 · React JSX + Jest Verified</span>
+          <span className="cs-preview__badge">{spec.uiBadge}</span>
           <div className="cs-ui-topbar">
-            <span>Classroom Module Card</span>
-            <span className="cs-ui-pill">Responsive Grid</span>
+            <span>{spec.topbarTitle}</span>
+            <span className="cs-ui-pill">{spec.pillText}</span>
           </div>
           <div className="cs-ui-cards">
             <div className="cs-ui-stat">
-              <strong>Tokenized Spacing &amp; Type</strong>
-              <span>Pixel-accurate Figma-to-React execution</span>
+              <strong>{spec.stat1Title}</strong>
+              <span>{spec.stat1Sub}</span>
             </div>
             <div className="cs-ui-stat">
-              <strong>Jest Layout Validation</strong>
-              <span>Consistent cross-browser European rollouts</span>
+              <strong>{spec.stat2Title}</strong>
+              <span>{spec.stat2Sub}</span>
             </div>
           </div>
         </div>
       </div>
-      <figcaption className="cs-preview__caption">
-        Sanitized architectural representation: Figma wireframes, prototypes &amp; mockups built into reusable React UI components and responsive SCSS grids.
-      </figcaption>
+      <figcaption className="cs-preview__caption">{spec.caption}</figcaption>
     </figure>
   );
 }

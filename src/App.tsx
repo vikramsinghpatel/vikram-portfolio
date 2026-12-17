@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Navbar, type Theme } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { ProjectCard } from './components/ProjectCard';
+import { WorkShowcase } from './components/WorkShowcase';
 import { CaseStudyModal } from './components/CaseStudyModal';
 import { useScrollReveal } from './hooks/useScrollReveal';
 import { useScrollProgress } from './hooks/useScrollProgress';
 import {
-  PROJECTS,
   PROCESS_STEPS,
   TECHNICAL_SKILLS,
   type CaseStudy,
@@ -41,35 +40,15 @@ export function App() {
       <main id="main-content">
         <Hero />
 
-        <section id="work" className="section work">
-          <div className="container">
-            <h2 className="section-title" data-reveal>Selected Work</h2>
-            <p className="section-intro" data-reveal data-delay="1">
-              Enterprise public-sector portals and international SaaS products delivered through a
-              consistent User Story → Figma Design → UI Code workflow.
-            </p>
+        <WorkShowcase onSelect={setActiveProject} />
 
-            <div className="portfolio-grid">
-              {PROJECTS.map((project, idx) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  index={idx}
-                  onSelect={setActiveProject}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
-
+        {/* Concise Hybrid Workflow */}
         <section id="process" className="section">
           <div className="container">
-            <h2 className="section-title" data-reveal>User Story → Figma Design → UI Code</h2>
-            <p className="section-intro" data-reveal data-delay="1">
-              A repeatable hybrid workflow—turning product requirements into Figma wireframes,
-              interactive prototypes, and design mockups, then building accessible UI across
-              Salesforce LWC, Angular, and React.
-            </p>
+            <p className="eyebrow-label" data-reveal>WORKFLOW</p>
+            <h2 className="section-title" data-reveal data-delay="1">
+              User Story → Figma → UI Code
+            </h2>
 
             <div className="process-grid">
               {PROCESS_STEPS.map((item, idx) => (
@@ -90,148 +69,148 @@ export function App() {
           </div>
         </section>
 
-        <section id="skills" className="section">
-          <div className="container">
-            <h2 className="section-title" data-reveal>Core Stack & Design Tools</h2>
-            <div className="skills-grid">
-              {TECHNICAL_SKILLS.map((group, idx) => (
-                <div
-                  key={group.category}
-                  className="skill-card"
-                  data-reveal
-                  data-delay={idx + 1}
-                >
-                  <h3>{group.category}</h3>
-                  <ul className="skill-card__list">
-                    {group.items.map((skill) => (
-                      <li key={skill}>{skill}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+        {/* Focused Dark Editorial About & Core Skills */}
+        <section id="about" className="about-band">
+          <span className="about-band__watermark" aria-hidden="true">ABOUT</span>
+          <div className="container about-band__grid">
+            <div data-reveal>
+              <p className="eyebrow-label about-band__eyebrow">ABOUT ME</p>
+              <h2 className="about-band__heading">
+                Curious about systems. At peace with complexity.
+              </h2>
+              <p className="about-band__copy">
+                I own the full bridge between design and engineering—turning product requirements
+                into Figma prototypes and design systems, then shipping semantic, WCAG 2.1 / 2.2
+                accessible UI across Salesforce LWC, React.js, and Angular.
+              </p>
+
+              <div className="about-band__stack">
+                {TECHNICAL_SKILLS.map((group) => (
+                  <div key={group.category} className="about-band__stack-group">
+                    <h4>{group.category}</h4>
+                    <p>{group.items.join(' · ')}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="about-band__pillars" data-reveal data-delay="1">
+              <p className="eyebrow-label about-band__eyebrow">CORE PRINCIPLES</p>
+              <ul className="pillar-list">
+                <li>
+                  <span>01</span>
+                  <strong>Make complexity legible</strong>
+                </li>
+                <li>
+                  <span>02</span>
+                  <strong>Keep design &amp; code in sync</strong>
+                </li>
+                <li>
+                  <span>03</span>
+                  <strong>Build for every user (WCAG 2.1 / 2.2)</strong>
+                </li>
+              </ul>
             </div>
           </div>
         </section>
 
+        {/* Scannable Experience & Education */}
         <section id="experience" className="section">
           <div className="container">
-            <h2 className="section-title" data-reveal>Career & Education</h2>
-            <div className="experience-list">
-              <article className="role-card" data-reveal data-delay="1">
-                <div className="role-card__header">
-                  <div>
-                    <h3>Senior Consultant – UI/UX Designer & Frontend Engineer</h3>
-                    <p className="role-card__company">MTX Group · Jaipur, India</p>
-                  </div>
-                  <span className="role-card__dates">Dec 2021 – Sep 2026</span>
+            <p className="eyebrow-label" data-reveal>CAREER &amp; EDUCATION</p>
+            <h2 className="section-title" data-reveal data-delay="1">
+              Experience <span>&amp;</span> Background
+            </h2>
+
+            <div className="editorial-list">
+              <article className="editorial-row" data-reveal data-delay="1">
+                <span className="editorial-row__num">01</span>
+                <div className="editorial-row__title">
+                  <h3>MTX Group</h3>
+                  <p>Senior UI/UX Designer and Frontend Engineer · Dec 2021 – Sep 2026</p>
                 </div>
-                <ul>
-                  <li>
-                    <strong>Figma Design & Salesforce LWC Portals:</strong> Created wireframes,
-                    interactive prototypes, and UI mockups in Figma and built 30+ reusable LWC
-                    components across{' '}
-                    <strong>
-                      VT TVRS, MA DESE, MO PRO, NYC MyCity Child Care, and NYC DCAS
-                    </strong>{' '}
-                    (1M+ public users).
-                  </li>
-                  <li>
-                    <strong>Workflow Prototyping & Angular Modernization:</strong> Designed
-                    multi-step workflows and screen mockups in Figma and modernized{' '}
-                    <strong>IN SOS InBiz</strong> using Angular, semantic HTML5/SCSS, ES6+,
-                    AI-assisted refactoring (Cursor IDE), and REST API UI integration—cutting
-                    screen build cycles by up to 60% and boosting initial rendering speed by up to
-                    50%.
-                  </li>
-                  <li>
-                    <strong>WCAG 2.1 / 2.2 Accessibility:</strong> Enforced semantic HTML, keyboard
-                    focus management, screen-reader landmarks, and cross-browser stability across
-                    all releases.
-                  </li>
-                </ul>
+                <div className="editorial-row__body">
+                  <p>
+                    Designed Figma flows, prototypes, and 30+ reusable Salesforce LWC components
+                    with SLDS tokens and WCAG 2.1 / 2.2 compliance across 5 US government portals
+                    serving <strong>1M+ users</strong>.
+                  </p>
+                  <p>
+                    Modernized <strong>INBiz</strong> screens using Angular and Cursor IDE—cutting
+                    load time by up to <strong>50%</strong> and delivery time by up to{' '}
+                    <strong>60%</strong>.
+                  </p>
+                </div>
               </article>
 
-              <article className="role-card" data-reveal data-delay="2">
-                <div className="role-card__header">
-                  <div>
-                    <h3>Senior Web Developer</h3>
-                    <p className="role-card__company">Arcadix Infotech Pvt. Ltd. · Bengaluru, India</p>
-                  </div>
-                  <span className="role-card__dates">Mar 2020 – Nov 2021</span>
+              <article className="editorial-row" data-reveal data-delay="2">
+                <span className="editorial-row__num">02</span>
+                <div className="editorial-row__title">
+                  <h3>Arcadix Infotech</h3>
+                  <p>Senior Web Developer · Mar 2020 – Nov 2021</p>
                 </div>
-                <ul>
-                  <li>
-                    <strong>Figma Prototypes & React UI Execution:</strong> Created wireframes,
-                    interactive prototypes, and UI mockups in Figma and translated them into
-                    responsive HTML5/SCSS layouts, reusable React.js components, and Jest layout
-                    checks for the <strong>Lernlupe</strong> EdTech SaaS platform across European
-                    markets.
-                  </li>
-                </ul>
+                <div className="editorial-row__body">
+                  <p>
+                    Built Figma mockups and responsive HTML5, SCSS, and React.js components for the{' '}
+                    <strong>Lernlupe</strong> EdTech SaaS platform across European breakpoints.
+                  </p>
+                </div>
               </article>
 
-              <article className="role-card" data-reveal data-delay="3">
-                <div className="role-card__header">
-                  <div>
-                    <h3>Master of Computer Applications (MCA)</h3>
-                    <p className="role-card__company">
-                      National Institute of Technology (NIT), Warangal
-                    </p>
-                  </div>
-                  <span className="role-card__dates">2014 – 2017</span>
+              <article className="editorial-row" data-reveal data-delay="3">
+                <span className="editorial-row__num">03</span>
+                <div className="editorial-row__title">
+                  <h3>NIT Warangal</h3>
+                  <p>Master of Computer Applications (MCA) · 2014 – 2017</p>
+                </div>
+                <div className="editorial-row__body">
+                  <p>
+                    Postgraduate degree in computer science and software systems engineering.
+                  </p>
                 </div>
               </article>
             </div>
-          </div>
-        </section>
 
-        <section id="about" className="section">
-          <div className="container">
-            <h2 className="section-title" data-reveal>Bridging UI/UX Design & Frontend Engineering</h2>
-            <div className="about-copy" data-reveal data-delay="1">
-              <p>
-                Great interfaces fail when design intent gets lost between static mockups and
-                application logic. My strength lies in owning that full bridge—turning product
-                requirements into Figma wireframes, interactive prototypes, and high-fidelity UI
-                mockups, then building them into semantic HTML, disciplined SCSS, and accessible UI
-                components across Salesforce LWC, Angular, or React.
-              </p>
-              <p>
-                With strong foundations in layout architecture, WCAG 2.1 / 2.2 accessibility, and
-                cross-browser precision, I deliver cohesive presentation layers that integrate
-                smoothly with REST APIs and stay maintainable at enterprise scale.
-              </p>
+            <div className="experience-cta" data-reveal>
+              <a href="/Vikram_Singh_Resume.pdf" download className="pill-cta">
+                <span>Download Resume</span>
+                <span className="pill-cta__icon" aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="portfolio-footer" data-reveal>
-        <div className="container portfolio-footer__inner">
-          <div>
-            <h2>Vikram Singh</h2>
-            <p>
-              Jaipur, Rajasthan, India · Senior UI/UX Designer & Frontend Engineer · Open to
-              Hybrid UI/UX Design, Frontend Engineering & Design Systems roles.
-            </p>
-          </div>
-          <div className="portfolio-footer__links">
-            <a href="mailto:vikrampatel1506@gmail.com">vikrampatel1506@gmail.com</a>
-            <a href="tel:+919532367620">+91 95323 67620</a>
+      <footer className="closing-footer">
+        <div className="container">
+          <p className="eyebrow-label closing-footer__eyebrow">OPEN TO OPPORTUNITIES</p>
+          <h2 className="closing-footer__title">
+            Let’s build
+            <span>together</span>
+          </h2>
+
+          <div className="closing-footer__actions">
+            <a href="mailto:vikrampatel1506@gmail.com" className="pill-cta pill-cta--outline">
+              <span>vikrampatel1506@gmail.com</span>
+              <span className="pill-cta__icon" aria-hidden="true">↗</span>
+            </a>
+            <a href="tel:+919532367620" className="closing-footer__secondary">
+              +91 95323 67620
+            </a>
             <a
               href="https://linkedin.com"
               target="_blank"
               rel="noreferrer"
+              className="closing-footer__secondary"
             >
               LinkedIn
             </a>
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noreferrer"
-            >
-              GitHub
-            </a>
+          </div>
+
+          <div className="closing-footer__bottom">
+            <strong>VS®</strong>
+            <span>Senior UI/UX Designer and Frontend Engineer · Jaipur, India</span>
+            <a href="#">Back to top ↑</a>
           </div>
         </div>
       </footer>

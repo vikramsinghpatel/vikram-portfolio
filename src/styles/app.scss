@@ -1,16 +1,6 @@
 @use './base/tokens' as *;
 @use './base/mixins' as *;
 
-.portfolio-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: $space-md;
-
-  @include respond(md) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
 .process-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -26,160 +16,288 @@
   border: 1px solid var(--border-subtle);
   border-radius: $radius-lg;
   padding: $space-md;
+  transition: transform 0.4s $ease-apple, box-shadow 0.4s $ease-apple, border-color 0.3s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card);
+    border-color: var(--accent-primary);
+  }
 
   &__step {
-    font-weight: 800;
-    color: var(--accent-primary);
-    font-size: 0.95rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
   }
 
   h3 {
-    margin: 0.4rem 0 0.6rem;
-    font-size: 1.1rem;
+    font-family: $font-serif;
+    font-weight: 400;
+    margin: 0.5rem 0 0.6rem;
+    font-size: 1.55rem;
+    line-height: 1.15;
   }
 
   p {
     color: var(--text-secondary);
-    font-size: 0.95rem;
+    font-size: 0.94rem;
   }
 }
 
-.experience-list {
-  display: flex;
-  flex-direction: column;
-  gap: $space-lg;
-}
+.about-band {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-inverted);
+  color: var(--text-inverted);
+  padding: 6rem 0;
+  scroll-margin-top: 4.5rem;
 
-.role-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: $radius-lg;
-  padding: $space-md;
-
-  &__header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.5rem;
+  &__watermark {
+    position: absolute;
+    top: -1.5rem;
+    left: 2rem;
+    font-weight: 800;
+    font-size: clamp(6rem, 18vw, 15rem);
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    color: rgba(255, 255, 255, 0.04);
+    pointer-events: none;
+    user-select: none;
   }
 
-  &__company {
-    font-weight: 600;
-    color: var(--accent-primary);
+  &__grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-xl;
+
+    @include respond(lg) {
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: start;
+    }
   }
 
-  &__dates {
-    color: var(--text-secondary);
-    font-size: 0.9rem;
+  &__eyebrow {
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: $space-sm;
   }
 
-  ul {
-    margin-top: $space-sm;
-    padding-left: 1.25rem;
-    color: var(--text-secondary);
+  &__heading {
+    font-family: $font-serif;
+    font-weight: 400;
+    font-size: clamp(2.5rem, 4.8vw, 4.1rem);
+    line-height: 1.03;
+    letter-spacing: -0.02em;
+    margin-bottom: $space-md;
+  }
 
-    li + li {
-      margin-top: 0.5rem;
+  &__copy {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 540px;
+
+    & + & {
+      margin-top: $space-sm;
+    }
+  }
+
+  &__pillars {
+    padding-top: $space-sm;
+  }
+
+  &__stack {
+    margin-top: $space-lg;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-sm;
+
+    @include respond(sm) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__stack-group {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding-top: 0.65rem;
+
+    h4 {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 0.25rem;
+    }
+
+    p {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.62);
+      line-height: 1.45;
     }
   }
 }
 
-.about-copy {
-  max-width: 760px;
-  color: var(--text-secondary);
-  font-size: 1.05rem;
+.pillar-list {
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
 
-  p + p {
-    margin-top: $space-sm;
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+
+    span {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    strong {
+      font-family: $font-serif;
+      font-weight: 400;
+      font-size: 1.45rem;
+      color: #ffffff;
+    }
   }
 }
 
-.portfolio-footer {
-  padding: $space-md;
+.editorial-list {
+  margin-top: $space-lg;
+  border-top: 1px solid var(--border-subtle);
+}
 
-  &__inner {
+.editorial-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-sm;
+  padding: $space-lg 0;
+  border-bottom: 1px solid var(--border-subtle);
+
+  @include respond(md) {
+    grid-template-columns: 56px 1fr 1.25fr;
+    gap: $space-md;
+    align-items: baseline;
+  }
+
+  &__num {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  &__title {
+    h3 {
+      font-family: $font-serif;
+      font-weight: 400;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+
+    p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 0.3rem;
+    }
+  }
+
+  &__body {
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    line-height: 1.65;
+
+    p + p {
+      margin-top: 0.65rem;
+    }
+
+    strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+  }
+}
+
+.experience-cta {
+  margin-top: $space-lg;
+}
+
+.closing-footer {
+  background: var(--bg-inverted);
+  color: var(--text-inverted);
+  border-top: 1px solid var(--border-subtle);
+  padding: 5.5rem 0 2.5rem;
+
+  &__eyebrow {
+    color: rgba(255, 255, 255, 0.58);
+    margin-bottom: $space-sm;
+  }
+
+  &__title {
+    font-family: $font-serif;
+    font-weight: 400;
+    font-size: clamp(3.5rem, 9vw, 7.25rem);
+    line-height: 0.94;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    margin-bottom: $space-lg;
+
+    span {
+      display: block;
+      color: rgba(255, 255, 255, 0.55);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $space-md;
+    margin-bottom: $space-xl;
+  }
+
+  &__secondary {
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+  }
+
+  &__bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding-top: $space-md;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: $space-md;
-    padding: $space-md;
-    @include glass-surface($blur: 8px, $radius: 25px);
-  }
+    gap: $space-sm;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.62);
 
-  &__links {
-    display: flex;
-    gap: $space-md;
-
-    @media (max-width: 768px) {
-      flex-direction: column;
+    strong {
+      color: #ffffff;
+      font-size: 1rem;
     }
 
     a {
-      font-weight: 600;
-      color: var(--accent-primary);
+      color: #ffffff;
       text-decoration: none;
+      font-weight: 600;
 
       &:hover {
         text-decoration: underline;
       }
     }
-  }
-}
-
-.skills-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: $space-md;
-
-  @include respond(sm) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  @include respond(lg) {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.skill-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: $radius-lg;
-  padding: $space-md;
-
-  h3 {
-    font-size: 1rem;
-    color: var(--accent-primary);
-    margin-bottom: $space-sm;
-  }
-
-  &__list {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-
-    li {
-      background: var(--bg-subtle);
-      font-size: 0.82rem;
-      font-weight: 500;
-      padding: 0.28rem 0.65rem;
-      border-radius: 0.4rem;
-    }
-  }
-}
-
-.process-card,
-.role-card,
-.skill-card {
-  transition:
-    transform 0.4s $ease-apple,
-    box-shadow 0.4s $ease-apple,
-    border-color 0.3s $ease-apple;
-
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-card);
-    border-color: color-mix(in srgb, var(--accent-primary) 30%, var(--border-subtle));
   }
 }

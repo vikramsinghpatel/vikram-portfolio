@@ -1,3 +1,4 @@
+import profilePic from '../assets/vikram-profile_pic.jpeg';
 import '../styles/components/navbar.scss';
 
 export type Theme = 'light' | 'dark' | 'high-contrast';
@@ -9,36 +10,33 @@ interface NavbarProps {
   activeSection: string;
 }
 
-const NAV_ITEMS = [
-  { id: 'work', label: 'Work' },
-  { id: 'process', label: 'Process' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'about', label: 'About' },
-];
-
 export function Navbar({ theme, onThemeChange, progress, activeSection }: NavbarProps) {
   const themes: Theme[] = ['light', 'dark', 'high-contrast'];
 
   return (
     <header className="navbar">
-      <div className="navbar__inner">
-        <a href="#" className="navbar__brand">
-          Vikram Singh<span className="navbar__dot">.ui</span>
+      <nav aria-label="Primary Navigation" className="navbar__pill">
+        <div className="navbar__group">
+          <a href="#work" className={activeSection === 'work' ? 'is-active' : ''}>
+            Work
+          </a>
+          <a href="#process" className={activeSection === 'process' ? 'is-active' : ''}>
+            Process
+          </a>
+        </div>
+
+        <a href="#" className="navbar__avatar-link" aria-label="Vikram Singh — Back to top">
+          <img src={profilePic} alt="Vikram Singh" className="navbar__avatar" />
         </a>
 
-        <nav aria-label="Primary Navigation" className="navbar__links">
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              aria-current={activeSection === item.id ? 'location' : undefined}
-              className={activeSection === item.id ? 'is-active' : ''}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
+        <div className="navbar__group">
+          <a href="#about" className={activeSection === 'about' ? 'is-active' : ''}>
+            About
+          </a>
+          <a href="#experience" className={activeSection === 'experience' ? 'is-active' : ''}>
+            Experience
+          </a>
+        </div>
 
         <div role="group" aria-label="Color theme switcher" className="navbar__theme-group">
           {themes.map((t) => (
@@ -54,14 +52,13 @@ export function Navbar({ theme, onThemeChange, progress, activeSection }: Navbar
           ))}
         </div>
 
-        {/* Scroll-linked hairline progress bar */}
         <div className="navbar__progress" aria-hidden="true">
           <span
             className="navbar__progress-fill"
             style={{ transform: `scaleX(${progress})` }}
           />
         </div>
-      </div>
+      </nav>
     </header>
   );
 }
