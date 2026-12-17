@@ -7,7 +7,7 @@
 .project-dialog__content{padding:clamp(1.3rem,4vw,2.5rem)}
 .project-dialog__top{display:flex;align-items:center;justify-content:space-between;gap:1rem;color:var(--text-secondary);font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .project-dialog__close{position:sticky;top:0;z-index:2;display:grid;width:42px;height:42px;flex:0 0 42px;place-items:center;border:1px solid var(--border-subtle);border-radius:50%;background:var(--bg-subtle);color:var(--text-primary);font-size:1.65rem;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.project-dialog__close:hover{background:var(--text-primary);color:var(--bg-surface)}
+.project-dialog__close:hover{background:var(--text-primary);color:var(--bg-surface)}.project-dialog__close .material-symbols-outlined{font-size:1.25rem}
 .project-dialog__content>h2{margin:1.15rem 0 .55rem;font-size:clamp(2rem,5vw,3rem);font-weight:700;letter-spacing:-.06em;line-height:1.05}
 .project-dialog__summary{max-width:68ch;margin:0;color:var(--text-secondary);font-size:.96rem;line-height:1.75}
 .project-dialog__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem 2rem;margin-top:1.8rem}
