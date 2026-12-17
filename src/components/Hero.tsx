@@ -1,4 +1,3 @@
-import profilePic from '../assets/vikram-profile_pic.jpeg';
 import '../styles/components/hero.scss';
 const HIGHLIGHTS = [
  { value: '6.5+', label: 'Years', detail: 'Figma prototypes, HTML/SCSS & JavaScript' },
@@ -13,9 +12,6 @@ export function Hero() {
     <h1 id="hero-title">From User Story to Figma to <span>Production-Ready UI.</span></h1>
     <p className="hero__description">Hi, I’m Vikram—a Senior UI/UX Designer &amp; Frontend Engineer with <strong>6.5+ years of experience</strong> turning product requirements into <strong>Figma wireframes, interactive prototypes and design mockups</strong>, then building semantic, accessible UI layers with HTML5, CSS3/SCSS and JavaScript (ES6+) across Salesforce LWC, Angular and React.</p>
     <div className="hero__actions"><a href="#work" className="button button--primary">View selected work <span className="material-symbols-outlined" aria-hidden="true">arrow_outward</span></a><a href="/Vikram_Singh_Resume.pdf" download className="button button--secondary">Download resume <span className="material-symbols-outlined" aria-hidden="true">download</span></a></div>
-   </div>
-   <div className="hero__profile">
-    <div className="hero__portrait"><img src={profilePic} alt="Vikram Singh, Senior UI/UX Designer and Frontend Engineer" /></div>
    </div>
   </div>
   <div className="container hero__highlights">{HIGHLIGHTS.map(item => <div className="hero__highlight" key={item.label}><div className="hero__highlight-heading"><strong>{item.value}</strong><span>{item.label}</span></div><p>{item.detail}</p></div>)}</div>
