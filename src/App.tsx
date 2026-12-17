@@ -62,7 +62,7 @@ export function App() {
         </section>
         <section id="experience" className="section">
           <div className="container">
-            <p className="eyebrow-label" data-reveal>CAREER</p>
+            <p className="eyebrow-label" data-reveal>CAREER HISTORY</p>
             <h2 className="section-title" data-reveal data-delay="1">Professional <span>experience.</span></h2>
             <div className="editorial-list">
               <article className="editorial-row" data-reveal data-delay="1">
@@ -84,8 +84,8 @@ export function App() {
         </section>
         <section id="education" className="section education-section">
           <div className="container">
-            <p className="eyebrow-label" data-reveal>EDUCATION</p>
-            <h2 className="section-title" data-reveal data-delay="1">Academic <span>background.</span></h2>
+            <p className="eyebrow-label" data-reveal>ACADEMIC QUALIFICATION</p>
+            <h2 className="section-title" data-reveal data-delay="1">Education<span>.</span></h2>
             <div className="editorial-list">
               <article className="editorial-row" data-reveal data-delay="2">
                 <span className="editorial-row__num">01</span>
@@ -99,7 +99,7 @@ export function App() {
       </main>
       <footer id="contact" className="closing-footer">
         <div className="container">
-          <p className="eyebrow-label closing-footer__eyebrow">CONTACT</p>
+          <p className="eyebrow-label closing-footer__eyebrow">GET IN TOUCH</p>
           <h2 className="closing-footer__title">Let’s build<span>something useful.</span></h2>
           <div className="closing-footer__actions">
             <a href="mailto:vikrampatel1506@gmail.com" className="pill-cta pill-cta--outline"><span>vikrampatel1506@gmail.com</span><span className="pill-cta__icon" aria-hidden="true">↗</span></a>
