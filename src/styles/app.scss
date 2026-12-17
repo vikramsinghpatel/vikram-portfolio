@@ -34,7 +34,7 @@
   }
 
   h3 {
-    font-family: $font-serif;
+    font-family: $font-sans;
     font-weight: 400;
     margin: 0.5rem 0 0.6rem;
     font-size: 1.55rem;
@@ -87,7 +87,7 @@
   }
 
   &__heading {
-    font-family: $font-serif;
+    font-family: $font-sans;
     font-weight: 400;
     font-size: clamp(2.5rem, 4.8vw, 4.1rem);
     line-height: 1.03;
@@ -160,7 +160,7 @@
     }
 
     strong {
-      font-family: $font-serif;
+      font-family: $font-sans;
       font-weight: 400;
       font-size: 1.45rem;
       color: #ffffff;
@@ -194,7 +194,7 @@
 
   &__title {
     h3 {
-      font-family: $font-serif;
+      font-family: $font-sans;
       font-weight: 400;
       font-size: clamp(1.75rem, 3vw, 2.35rem);
       line-height: 1.1;
@@ -240,7 +240,7 @@
   }
 
   &__title {
-    font-family: $font-serif;
+    font-family: $font-sans;
     font-weight: 400;
     font-size: clamp(3.5rem, 9vw, 7.25rem);
     line-height: 0.94;
@@ -300,5 +300,24 @@
         text-decoration: underline;
       }
     }
+  }
+}
+
+
+.closing-footer__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: -1rem 0 2rem;
+
+  a {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover { color: #ffffff; text-decoration: underline; }
+    &:focus-visible { outline: 2px solid #ffffff; outline-offset: 4px; }
   }
 }
