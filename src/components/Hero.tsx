@@ -12,7 +12,7 @@ export function Hero() {
     <section className="hero" aria-labelledby="hero-title">
       <div className="container hero__center">
         <p className="eyebrow-label hero__eyebrow">SENIOR UI/UX DESIGNER AND FRONTEND ENGINEER <span>·</span> JAIPUR, INDIA</p>
-        <h1 id="hero-title" className="hero__title">From user stories to<span className="hero__title-muted">production-ready interfaces.</span></h1>
+        <h1 id="hero-title" className="hero__title">From user stories to{" "}<span className="hero__title-muted">production-ready interfaces.</span></h1>
         <p className="hero__sub">I translate user requirements into intuitive <strong>user flows, wireframes, Figma mockups and prototypes</strong>—then turn those designs into clean, accessible and responsive frontend code.</p>
         <div className="hero__actions">
           <a href="/Vikram_Singh_Resume.pdf" download className="pill-cta"><span>Download Resume</span><span className="pill-cta__icon" aria-hidden="true">↓</span></a>
