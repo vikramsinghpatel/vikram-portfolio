@@ -68,7 +68,24 @@ export function WorkShowcase() {
       <div className="device-laptop">
        <div className="device-laptop__display">
         <div className="device-laptop__screen">
-         <img src={selectedProject.screenshots.desktop} alt={`${selectedProject.title} desktop website preview`} loading="lazy" decoding="async" />
+         <div className="device-browser" aria-label="Desktop browser preview">
+          <div className="device-browser__toolbar" aria-hidden="true">
+           <div className="device-browser__traffic-lights"><span /><span /><span /></div>
+           <div className="device-browser__navigation">
+            <span className="device-browser__arrow">‹</span>
+            <span className="device-browser__arrow device-browser__arrow--forward">›</span>
+            <span className="device-browser__reload">↻</span>
+           </div>
+           <div className="device-browser__address">
+            <span className="device-browser__lock">▣</span>
+            <span>Website preview</span>
+           </div>
+           <span className="device-browser__menu">⋯</span>
+          </div>
+          <div className="device-browser__viewport">
+           <img src={selectedProject.screenshots.desktop} alt={`${selectedProject.title} desktop website preview`} loading="lazy" decoding="async" />
+          </div>
+         </div>
         </div>
        </div>
        <div className="device-laptop__base"><span className="device-laptop__trackpad" /></div>
