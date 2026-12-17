@@ -505,11 +505,11 @@ const HERO_METRICS = [
 ];
 
 const CLIENT_LOGOS = [
+  'MO PRO',
   'NYC MyCity',
   'MA DESE',
   'INBiz BSD',
-  'VT TVRS',
-  'MO PRO',
+  'NYC DCAS',
   'Lernlupe',
 ];
 
@@ -584,9 +584,39 @@ interface NavbarProps {
   activeSection: string;
 }
 
-export function Navbar({ theme, onThemeChange, progress, activeSection }: NavbarProps) {
-  const themes: Theme[] = ['light', 'dark', 'high-contrast'];
+const THEME_OPTIONS: { id: Theme; label: string; icon: JSX.Element }[] = [
+  {
+    id: 'light',
+    label: 'Light theme',
+    icon: (
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+      </svg>
+    ),
+  },
+  {
+    id: 'dark',
+    label: 'Dark theme',
+    icon: (
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+      </svg>
+    ),
+  },
+  {
+    id: 'high-contrast',
+    label: 'High-contrast accessibility theme',
+    icon: (
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 3v18a9 9 0 0 0 0-18Z" fill="currentColor" />
+      </svg>
+    ),
+  },
+];
 
+export function Navbar({ theme, onThemeChange, progress, activeSection }: NavbarProps) {
   return (
     <header className="navbar">
       <nav aria-label="Primary Navigation" className="navbar__pill">
@@ -613,15 +643,17 @@ export function Navbar({ theme, onThemeChange, progress, activeSection }: Navbar
         </div>
 
         <div role="group" aria-label="Color theme switcher" className="navbar__theme-group">
-          {themes.map((t) => (
+          {THEME_OPTIONS.map((opt) => (
             <button
-              key={t}
+              key={opt.id}
               type="button"
-              aria-pressed={theme === t}
-              onClick={() => onThemeChange(t)}
-              className={`navbar__theme-btn ${theme === t ? 'is-active' : ''}`}
+              aria-label={opt.label}
+              title={opt.label}
+              aria-pressed={theme === opt.id}
+              onClick={() => onThemeChange(opt.id)}
+              className={`navbar__theme-btn ${theme === opt.id ? 'is-active' : ''}`}
             >
-              {t === 'high-contrast' ? 'A11y' : t.charAt(0).toUpperCase() + t.slice(1)}
+              {opt.icon}
             </button>
           ))}
         </div>
@@ -720,9 +752,16 @@ const ORBIT_CARDS: OrbitItem[] = [
 export function WorkShowcase({ onSelect }: WorkShowcaseProps) {
   const stageRef = useRef<HTMLElement>(null);
   const [stageProgress, setStageProgress] = useState(0);
+  const [baseRadius, setBaseRadius] = useState(295);
 
   useEffect(() => {
     let ticking = false;
+
+    const handleResize = () => {
+      // Wide ring with compact cards leaves generous open center for "Selected works"
+      const safeRadius = Math.min(315, Math.max(245, window.innerHeight * 0.32));
+      setBaseRadius(safeRadius);
+    };
 
     const handleScroll = () => {
       if (!stageRef.current) return;
@@ -742,11 +781,14 @@ export function WorkShowcase({ onSelect }: WorkShowcaseProps) {
       }
     };
 
+    handleResize();
     handleScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', handleResize, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', handleResize);
       window.removeEventListener('resize', onScroll);
     };
   }, []);
@@ -754,8 +796,10 @@ export function WorkShowcase({ onSelect }: WorkShowcaseProps) {
   const totalProjects = PROJECTS.length;
   const stepAngle = 360 / ORBIT_CARDS.length;
 
-  const focusBlend = Math.min(Math.max((stageProgress - 0.06) / 0.12, 0), 1);
-  const carouselProgress = Math.min(Math.max((stageProgress - 0.14) / 0.86, 0), 1);
+  const introOpacity = Math.max(0, 1 - stageProgress / 0.07);
+  const focusBlend = Math.min(Math.max((stageProgress - 0.07) / 0.09, 0), 1);
+  const carouselProgress = Math.min(Math.max((stageProgress - 0.16) / 0.84, 0), 1);
+
   const continuousIndex = carouselProgress * (totalProjects - 1);
   const activeIndex = Math.round(continuousIndex);
   const activeProject = PROJECTS[activeIndex];
@@ -768,7 +812,7 @@ export function WorkShowcase({ onSelect }: WorkShowcaseProps) {
     const clamped = Math.min(Math.max(targetIdx, 0), totalProjects - 1);
     const stageTop = window.scrollY + stageRef.current.getBoundingClientRect().top;
     const scrollable = stageRef.current.offsetHeight - window.innerHeight;
-    const targetProgress = 0.14 + (clamped / (totalProjects - 1)) * 0.86;
+    const targetProgress = 0.16 + (clamped / (totalProjects - 1)) * 0.84;
     window.scrollTo({
       top: stageTop + scrollable * targetProgress,
       behavior: 'smooth',
@@ -782,15 +826,16 @@ export function WorkShowcase({ onSelect }: WorkShowcaseProps) {
         <div
           className="work-stage__intro"
           style={{
-            opacity: 1 - focusBlend,
-            transform: `translate(-50%, calc(-50% - ${focusBlend * 28}px))`,
-            pointerEvents: focusBlend > 0.5 ? 'none' : 'auto',
+            opacity: introOpacity,
+            visibility: introOpacity <= 0.01 ? 'hidden' : 'visible',
+            transform: `translate(-50%, calc(-50% - ${(1 - introOpacity) * 24}px))`,
+            pointerEvents: introOpacity < 0.5 ? 'none' : 'auto',
           }}
         >
           <p className="eyebrow-label">2020 — TODAY · {totalProjects} CASE STUDIES</p>
           <h2 className="section-title">Selected works</h2>
           <p className="work-stage__sub">
-            Scroll or step through each enterprise case study
+            A few complex systems I’ve had the joy of making clearer
           </p>
         </div>
 
@@ -799,8 +844,9 @@ export function WorkShowcase({ onSelect }: WorkShowcaseProps) {
           className="work-stage__spotlight"
           style={{
             opacity: focusBlend,
-            transform: `translateY(calc(-50% + ${(1 - focusBlend) * 20}px))`,
-            pointerEvents: focusBlend < 0.4 ? 'none' : 'auto',
+            visibility: focusBlend <= 0.01 ? 'hidden' : 'visible',
+            transform: `translateY(calc(-50% + ${(1 - focusBlend) * 18}px))`,
+            pointerEvents: focusBlend < 0.6 ? 'none' : 'auto',
           }}
         >
           <div className="work-stage__nav-row">
@@ -845,7 +891,6 @@ export function WorkShowcase({ onSelect }: WorkShowcaseProps) {
 
           <h3 className="work-stage__project-title">{activeProject.title}</h3>
           <p className="work-stage__project-tag">{activeProject.tag}</p>
-          <p className="work-stage__project-summary">{activeProject.summary}</p>
 
           <button
             type="button"
@@ -856,29 +901,39 @@ export function WorkShowcase({ onSelect }: WorkShowcaseProps) {
             <span>VIEW CASE STUDY</span>
           </button>
         </div>
-        {/* Orbiting Monochrome UI Cards */}
+        {/* Orbiting 3D Monochrome UI Cards */}
         <div
           className="work-stage__orbit"
           style={{
-            transform: `translate(calc(-50% + ${focusBlend * 28}vw), -50%)`,
+            transform: `translate(calc(-50% + ${focusBlend * 22}vw), -50%)`,
           }}
         >
           {ORBIT_CARDS.map((card, idx) => {
             const angleDeg = idx * stepAngle + orbitRotation;
             const angleRad = (angleDeg * Math.PI) / 180;
-            const radius = 365;
-            const x = Math.cos(angleRad) * radius;
-            const y = Math.sin(angleRad) * radius;
+            const x = Math.cos(angleRad) * baseRadius;
+            const y = Math.sin(angleRad) * baseRadius;
 
             const diff = Math.abs((((angleDeg - 180) % 360) + 540) % 360 - 180);
-            const proximity = Math.max(0, 1 - diff / 100);
-            const isFeatured = focusBlend > 0.35 && diff < 22;
+            const rawProximity = Math.max(0, 1 - diff / 95);
+            // Sharp falloff so ONLY the active 9 o'clock card enlarges while neighbors stay compact
+            const focusCurve = Math.pow(rawProximity, 2.2);
+            const isFeatured = focusBlend > 0.5 && diff < 18;
 
-            const cardScale = focusBlend > 0.2 ? 0.72 + proximity * 0.54 : 0.92;
-            const cardTilt = focusBlend > 0.2
-              ? (1 - proximity) * (angleDeg > 180 ? -10 : 10)
-              : angleDeg + 90;
-            const cardOpacity = focusBlend > 0.2 ? 0.3 + proximity * 0.7 : 1;
+            const ringTilt = Math.sin(angleRad) * -18;
+            const spotlightTiltZ = (1 - focusCurve) * (Math.sin(angleRad) * 8);
+            const cardTiltZ = focusBlend > 0.2 ? spotlightTiltZ : ringTilt;
+
+            const verticalFactor = Math.sin(angleRad);
+            const rotateX = focusBlend * (-verticalFactor * 24);
+            const rotateY = focusBlend * ((1 - focusCurve) * -20);
+            const translateZ = focusBlend * ((focusCurve - 0.4) * 120);
+
+            // Compact 0.58 scale in circle -> 0.58 neighbors & 1.38 featured card in spotlight
+            const circleScale = 0.58;
+            const spotlightScale = 0.58 + focusCurve * 0.8;
+            const cardScale = circleScale + focusBlend * (spotlightScale - circleScale);
+            const cardOpacity = focusBlend > 0.2 ? 0.32 + rawProximity * 0.68 : 1;
 
             return (
               <button
@@ -892,8 +947,8 @@ export function WorkShowcase({ onSelect }: WorkShowcaseProps) {
                 className={`orbit-card orbit-card--${card.variant} ${isFeatured ? 'is-featured' : ''}`}
                 style={{
                   opacity: cardOpacity,
-                  transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) rotate(${cardTilt}deg) scale(${cardScale})`,
-                  zIndex: Math.round(proximity * 30) + 1,
+                  transform: `translate3d(calc(-50% + ${x}px), calc(-50% + ${y}px), ${translateZ}px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) rotateZ(${cardTiltZ}deg) scale(${cardScale})`,
+                  zIndex: Math.round(focusCurve * 30) + 1,
                 }}
               >
                 <div className="orbit-card__chrome">
@@ -2326,12 +2381,16 @@ section.work {
     @include respond(lg) {
       display: block;
       position: absolute;
-      top: 50%;
+      top: 54%;
       left: 50%;
       text-align: center;
       z-index: 10;
-      width: min(90vw, 420px);
+      width: min(90vw, 310px);
       transition: opacity 0.2s linear;
+
+      .section-title {
+        font-size: clamp(2.15rem, 3.6vw, 3.1rem);
+      }
     }
   }
 
@@ -2482,19 +2541,22 @@ section.work {
     }
   }
 
-  &__orbit {
+    &__orbit {
     display: none;
 
     @include respond(lg) {
       display: block;
       position: absolute;
-      top: 50%;
+      top: 54%;
       left: 50%;
       width: 10px;
       height: 10px;
+      perspective: 1100px;
+      transform-style: preserve-3d;
       transition: transform 0.25s linear;
     }
   }
+
 
   &__mobile-grid {
     padding: $space-xl $space-md;
@@ -2516,10 +2578,10 @@ section.work {
   position: absolute;
   top: 0;
   left: 0;
-  width: 205px;
-  height: 138px;
-  border-radius: 0.85rem;
-  padding: 0.65rem;
+  width: 250px;
+  height: 164px;
+  border-radius: 0.95rem;
+  padding: 0.8rem;
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-card);
   display: flex;
@@ -2527,6 +2589,8 @@ section.work {
   justify-content: space-between;
   text-align: left;
   cursor: pointer;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
   will-change: transform, opacity;
   transition: box-shadow 0.35s $ease-apple, border-color 0.3s ease;
 
@@ -2737,12 +2801,12 @@ section.work {
     }
   }
 
-  &__actions {
+    &__actions {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: $space-sm;
-    margin-bottom: $space-xl;
+    margin-bottom: $space-lg;
     animation: heroFadeUp 0.75s $ease-apple 210ms backwards;
   }
 
@@ -2766,15 +2830,19 @@ section.work {
     border-radius: $radius-md;
     padding: 1rem 1.15rem;
     box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 
     strong {
       display: block;
       font-family: $font-serif;
       font-weight: 400;
-      font-size: 1.85rem;
-      line-height: 1.1;
+      font-size: clamp(1.5rem, 2.2vw, 1.75rem);
+      line-height: 1.15;
+      white-space: nowrap;
       color: var(--text-primary);
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.25rem;
     }
 
     span {
@@ -2828,33 +2896,35 @@ section.work {
     overflow: hidden;
     display: inline-flex;
     align-items: center;
-    gap: 1.1rem;
-    padding: 0.42rem 0.55rem 0.42rem 1.25rem;
+    gap: 0.9rem;
+    padding: 0.4rem 0.5rem 0.4rem 0.9rem;
     @include glass-surface($blur: 16px, $radius: 999px);
 
     @include respond-below(sm) {
-      gap: 0.55rem;
-      padding: 0.35rem 0.4rem 0.35rem 0.75rem;
+      gap: 0.5rem;
+      padding: 0.35rem 0.45rem 0.35rem 0.55rem;
     }
   }
 
   &__group {
-    display: none;
+    display: flex;
     align-items: center;
-    gap: 0.25rem;
-
-    @include respond(md) {
-      display: flex;
-    }
+    gap: 0.2rem;
 
     a {
       text-decoration: none;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 500;
       color: var(--text-secondary);
-      padding: 0.35rem 0.85rem;
+      padding: 0.35rem 0.8rem;
       border-radius: 999px;
+      white-space: nowrap;
       transition: background-color 0.25s $ease-apple, color 0.25s $ease-apple;
+
+      @include respond-below(sm) {
+        font-size: 0.76rem;
+        padding: 0.28rem 0.55rem;
+      }
 
       &:hover {
         color: var(--text-primary);
@@ -2888,31 +2958,53 @@ section.work {
     object-fit: cover;
     filter: grayscale(100%) contrast(1.08);
     border: 2px solid var(--border-subtle);
+
+    @include respond-below(sm) {
+      width: 2rem;
+      height: 2rem;
+    }
   }
 
   &__theme-group {
     display: inline-flex;
     align-items: center;
+    gap: 0.15rem;
     background: var(--bg-subtle);
-    padding: 0.18rem;
+    padding: 0.2rem;
     border-radius: 999px;
     border: 1px solid var(--border-subtle);
+    margin-left: 0.15rem;
   }
 
   &__theme-btn {
+    width: 1.85rem;
+    height: 1.85rem;
     border: none;
     background: transparent;
-    padding: 0.26rem 0.65rem;
-    border-radius: 999px;
-    font-size: 0.74rem;
-    font-weight: 600;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
     color: var(--text-secondary);
-    transition: background-color 0.25s $ease-apple, color 0.25s $ease-apple;
+    transition:
+      background-color 0.25s $ease-apple,
+      color 0.25s $ease-apple,
+      transform 0.25s $ease-spring;
+
+    @include respond-below(sm) {
+      width: 1.65rem;
+      height: 1.65rem;
+    }
+
+    &:hover:not(.is-active) {
+      color: var(--text-primary);
+    }
 
     &.is-active {
       background: var(--accent-primary);
       color: var(--accent-fg);
+      transform: scale(1.04);
     }
   }
 
