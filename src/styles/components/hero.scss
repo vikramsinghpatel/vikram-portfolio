@@ -1,22 +1,35 @@
 @use '../base/tokens' as *;
 .hero{padding:clamp(5.5rem,9vw,8rem) 0 3.5rem}
-.hero__layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(230px,.65fr);align-items:center;gap:clamp(2.5rem,7vw,6rem)}
-.hero__content{max-width:760px}.hero__content>.eyebrow-label{max-width:66ch;margin-bottom:1.35rem}
+.hero__layout{display:flex;align-items:center}
+.hero__content{width:100%;max-width:920px}
+.hero__content>.eyebrow-label{max-width:66ch;margin-bottom:1.35rem}
 .hero__content h1{margin:0;color:var(--text-primary);font-size:clamp(3rem,6.2vw,5.45rem);font-weight:700;letter-spacing:-.075em;line-height:1.01}
 .hero__content h1 span{color:var(--text-secondary)}
-.hero__description{max-width:680px;margin:1.45rem 0 0;color:var(--text-secondary);font-size:clamp(.96rem,1.25vw,1.08rem);line-height:1.85}
+.hero__description{max-width:760px;margin:1.45rem 0 0;color:var(--text-secondary);font-size:clamp(.96rem,1.25vw,1.08rem);line-height:1.85}
 .hero__description strong{color:var(--text-primary);font-weight:650}
 .hero__actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem}
 .hero__actions .material-symbols-outlined{font-size:1.1rem}
-.hero__profile{display:flex;flex-direction:column;align-items:center;justify-self:center;width:min(100%,300px);text-align:center}
-.hero__portrait{width:clamp(150px,17vw,205px);aspect-ratio:1;overflow:hidden;border:5px solid var(--bg-surface);border-radius:50%;background:var(--bg-subtle);box-shadow:0 10px 30px rgba(0,0,0,.1);transition:box-shadow .3s ease,transform .3s ease}
-.hero__portrait img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:grayscale(100%);transition:filter .35s ease,transform .35s ease}
-.hero__portrait:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.16)}
-.hero__portrait:hover img{filter:grayscale(0);transform:scale(1.04)}
-.hero__highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin-top:clamp(3.5rem,7vw,5.5rem);padding-top:1.35rem;border-top:1px solid var(--border-subtle)}
-.hero__highlight-heading{display:flex;align-items:baseline;gap:.5rem}.hero__highlight strong{color:var(--text-primary);font-size:clamp(1.6rem,2.6vw,2.15rem);font-weight:700;letter-spacing:-.055em;line-height:1.2}.hero__highlight-heading>span{color:var(--text-primary);font-size:.82rem;font-weight:650}
+.hero__highlights{display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:clamp(3.5rem,7vw,5.5rem);padding-top:1.35rem;border-top:1px solid var(--border-subtle)}
+.hero__highlight{flex:1 1 0;min-width:180px}
+.hero__highlight-heading{display:flex;align-items:baseline;gap:.5rem}
+.hero__highlight strong{color:var(--text-primary);font-size:clamp(1.6rem,2.6vw,2.15rem);font-weight:700;letter-spacing:-.055em;line-height:1.2}
+.hero__highlight-heading>span{color:var(--text-primary);font-size:.82rem;font-weight:650}
 .hero__highlight p{max-width:32ch;margin:.35rem 0 0;color:var(--text-secondary);font-size:.76rem;line-height:1.55}
-@media(max-width:760px){.hero{padding-top:4.5rem}.hero__layout{grid-template-columns:1fr;gap:2.2rem}.hero__content h1{font-size:clamp(2.75rem,10.5vw,4.1rem)}.hero__profile{grid-row:1;width:100%}.hero__portrait{width:155px}.hero__highlights{gap:.8rem;margin-top:3rem}.hero__highlight-heading{display:block}.hero__highlight-heading>span{display:block;font-size:.75rem}.hero__highlight p{font-size:.68rem}}
-
+@media(max-width:760px){
+ .hero{padding-top:4.5rem}
+ .hero__content h1{font-size:clamp(2.75rem,10.5vw,4.1rem)}
+ .hero__highlights{gap:.8rem;margin-top:3rem}
+ .hero__highlight{flex:1 1 calc(50% - .8rem)}
+ .hero__highlight-heading{display:block}
+ .hero__highlight-heading>span{display:block;font-size:.75rem}
+ .hero__highlight p{font-size:.68rem}
+}
 @keyframes hero-content-enter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:no-preference){.hero__content>.eyebrow-label{animation:hero-content-enter .7s .05s both}.hero__content h1{animation:hero-content-enter .75s .13s both}.hero__description{animation:hero-content-enter .75s .22s both}.hero__actions{animation:hero-content-enter .75s .3s both}.hero__portrait{animation:hero-content-enter .9s .18s both}.hero__highlight{transition:transform .25s ease}.hero__highlight:hover{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:no-preference){
+ .hero__content>.eyebrow-label{animation:hero-content-enter .7s .05s both}
+ .hero__content h1{animation:hero-content-enter .75s .13s both}
+ .hero__description{animation:hero-content-enter .75s .22s both}
+ .hero__actions{animation:hero-content-enter .75s .3s both}
+ .hero__highlight{transition:transform .25s ease}
+ .hero__highlight:hover{transform:translateY(-4px)}
+}
