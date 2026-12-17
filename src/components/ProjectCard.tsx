@@ -1,14 +1,27 @@
+import type { MouseEvent } from 'react';
 import type { CaseStudy } from '../data/portfolioData';
 import '../styles/components/ProjectCard.scss';
 
 interface ProjectCardProps {
   project: CaseStudy;
+  index: number;
   onSelect: (project: CaseStudy) => void;
 }
 
-export function ProjectCard({ project, onSelect }: ProjectCardProps) {
+export function ProjectCard({ project, index, onSelect }: ProjectCardProps) {
+  const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+  };
+
   return (
-    <article className="project-card">
+    <article
+      className="project-card"
+      data-reveal
+      data-delay={(index % 2) + 1}
+      onMouseMove={handleMouseMove}
+    >
       <span className="project-card__tag">{project.tag}</span>
       <h3 className="project-card__title">{project.title}</h3>
       <p className="project-card__summary">{project.summary}</p>
@@ -24,7 +37,8 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
         className="project-card__cta"
         onClick={() => onSelect(project)}
       >
-        View Case Study: User Story → Figma → UI Code
+        <span>View Case Study: User Story → Figma → UI Code</span>
+        <span className="project-card__arrow" aria-hidden="true">↗</span>
       </button>
     </article>
   );

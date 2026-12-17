@@ -1,25 +1,46 @@
 @use '../base/tokens' as *;
 
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalScaleUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .case-modal__backdrop {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(15, 23, 42, 0.65);
+  background: rgba(9, 9, 11, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: $space-sm;
+  animation: modalFadeIn 0.25s $ease-apple;
 }
 
 .case-modal__box {
-  width: min(92vw, 800px);
-  max-height: 86vh;
+  width: min(92vw, 820px);
+  max-height: 88vh;
   overflow-y: auto;
   background: var(--bg-surface);
   color: var(--text-primary);
   border: 1px solid var(--border-subtle);
   border-radius: $radius-lg;
-  padding: $space-md;
+  padding: $space-lg;
+  box-shadow: var(--shadow-hover);
+  animation: modalScaleUp 0.35s $ease-apple;
 }
 
 .case-modal__header {
@@ -33,13 +54,13 @@
 .case-modal__tag {
   font-size: 0.78rem;
   font-weight: 700;
-  color: var(--accent-primary);
+  color: var(--text-secondary);
 }
 
 .case-modal__close {
-  width: 2.1rem;
-  height: 2.1rem;
-  border-radius: 0.5rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
   border: 1px solid var(--border-subtle);
   background: var(--bg-subtle);
   color: var(--text-primary);
@@ -47,26 +68,35 @@
   line-height: 1;
   cursor: pointer;
   flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s $ease-spring;
+
+  &:hover {
+    background: var(--accent-primary);
+    color: var(--accent-fg);
+    transform: rotate(90deg);
+  }
 }
 
 .case-modal__title {
-  font-size: 1.35rem;
+  font-size: 1.45rem;
+  letter-spacing: -0.02em;
   line-height: 1.25;
   margin-bottom: $space-xs;
 }
 
 .case-modal__section {
-  margin-top: $space-sm;
+  margin-top: $space-md;
 
   h4 {
     font-size: 0.92rem;
+    font-weight: 700;
     color: var(--accent-primary);
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.3rem;
   }
 
   p {
-    font-size: 0.92rem;
-    line-height: 1.55;
+    font-size: 0.95rem;
+    line-height: 1.6;
     color: var(--text-secondary);
   }
 }

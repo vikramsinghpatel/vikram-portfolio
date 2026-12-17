@@ -3,6 +3,8 @@ import { Navbar, type Theme } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ProjectCard } from './components/ProjectCard';
 import { CaseStudyModal } from './components/CaseStudyModal';
+import { useScrollReveal } from './hooks/useScrollReveal';
+import { useScrollProgress } from './hooks/useScrollProgress';
 import {
   PROJECTS,
   PROCESS_STEPS,
@@ -15,6 +17,9 @@ import './styles/app.scss';
 export function App() {
   const [theme, setTheme] = useState<Theme>('light');
   const [activeProject, setActiveProject] = useState<CaseStudy | null>(null);
+  const { progress, activeSection } = useScrollProgress();
+
+  useScrollReveal();
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -26,24 +31,30 @@ export function App() {
         Skip to main content
       </a>
 
-      <Navbar theme={theme} onThemeChange={setTheme} />
+      <Navbar
+        theme={theme}
+        onThemeChange={setTheme}
+        progress={progress}
+        activeSection={activeSection}
+      />
 
       <main id="main-content">
         <Hero />
 
         <section id="work" className="section work">
           <div className="container">
-            <h2 className="section-title">Selected Work</h2>
-            <p className="section-intro">
+            <h2 className="section-title" data-reveal>Selected Work</h2>
+            <p className="section-intro" data-reveal data-delay="1">
               Enterprise public-sector portals and international SaaS products delivered through a
               consistent User Story → Figma Design → UI Code workflow.
             </p>
 
             <div className="portfolio-grid">
-              {PROJECTS.map((project) => (
+              {PROJECTS.map((project, idx) => (
                 <ProjectCard
                   key={project.id}
                   project={project}
+                  index={idx}
                   onSelect={setActiveProject}
                 />
               ))}
@@ -53,16 +64,21 @@ export function App() {
 
         <section id="process" className="section">
           <div className="container">
-            <h2 className="section-title">User Story → Figma Design → UI Code</h2>
-            <p className="section-intro">
+            <h2 className="section-title" data-reveal>User Story → Figma Design → UI Code</h2>
+            <p className="section-intro" data-reveal data-delay="1">
               A repeatable hybrid workflow—turning product requirements into Figma wireframes,
               interactive prototypes, and design mockups, then building accessible UI across
               Salesforce LWC, Angular, and React.
             </p>
 
             <div className="process-grid">
-              {PROCESS_STEPS.map((item) => (
-                <div key={item.step} className="process-card">
+              {PROCESS_STEPS.map((item, idx) => (
+                <div
+                  key={item.step}
+                  className="process-card"
+                  data-reveal
+                  data-delay={idx + 1}
+                >
                   <span className="process-card__step">
                     {item.step} · {item.stage}
                   </span>
@@ -76,10 +92,15 @@ export function App() {
 
         <section id="skills" className="section">
           <div className="container">
-            <h2 className="section-title">Core Stack & Design Tools</h2>
+            <h2 className="section-title" data-reveal>Core Stack & Design Tools</h2>
             <div className="skills-grid">
-              {TECHNICAL_SKILLS.map((group) => (
-                <div key={group.category} className="skill-card">
+              {TECHNICAL_SKILLS.map((group, idx) => (
+                <div
+                  key={group.category}
+                  className="skill-card"
+                  data-reveal
+                  data-delay={idx + 1}
+                >
                   <h3>{group.category}</h3>
                   <ul className="skill-card__list">
                     {group.items.map((skill) => (
@@ -94,9 +115,9 @@ export function App() {
 
         <section id="experience" className="section">
           <div className="container">
-            <h2 className="section-title">Career & Education</h2>
+            <h2 className="section-title" data-reveal>Career & Education</h2>
             <div className="experience-list">
-              <article className="role-card">
+              <article className="role-card" data-reveal data-delay="1">
                 <div className="role-card__header">
                   <div>
                     <h3>Senior Consultant – UI/UX Designer & Frontend Engineer</h3>
@@ -112,7 +133,7 @@ export function App() {
                     <strong>
                       VT TVRS, MA DESE, MO PRO, NYC MyCity Child Care, and NYC DCAS
                     </strong>{' '}
-                    (100,000+ public users).
+                    (1M+ public users).
                   </li>
                   <li>
                     <strong>Workflow Prototyping & Angular Modernization:</strong> Designed
@@ -130,7 +151,7 @@ export function App() {
                 </ul>
               </article>
 
-              <article className="role-card">
+              <article className="role-card" data-reveal data-delay="2">
                 <div className="role-card__header">
                   <div>
                     <h3>Senior Web Developer</h3>
@@ -149,7 +170,7 @@ export function App() {
                 </ul>
               </article>
 
-              <article className="role-card">
+              <article className="role-card" data-reveal data-delay="3">
                 <div className="role-card__header">
                   <div>
                     <h3>Master of Computer Applications (MCA)</h3>
@@ -166,8 +187,8 @@ export function App() {
 
         <section id="about" className="section">
           <div className="container">
-            <h2 className="section-title">Bridging UI/UX Design & Frontend Engineering</h2>
-            <div className="about-copy">
+            <h2 className="section-title" data-reveal>Bridging UI/UX Design & Frontend Engineering</h2>
+            <div className="about-copy" data-reveal data-delay="1">
               <p>
                 Great interfaces fail when design intent gets lost between static mockups and
                 application logic. My strength lies in owning that full bridge—turning product
@@ -185,7 +206,7 @@ export function App() {
         </section>
       </main>
 
-      <footer className="portfolio-footer">
+      <footer className="portfolio-footer" data-reveal>
         <div className="container portfolio-footer__inner">
           <div>
             <h2>Vikram Singh</h2>
@@ -198,14 +219,14 @@ export function App() {
             <a href="mailto:vikrampatel1506@gmail.com">vikrampatel1506@gmail.com</a>
             <a href="tel:+919532367620">+91 95323 67620</a>
             <a
-              href="https://linkedin.com/in/vikram-singh-patel"
+              href="https://linkedin.com"
               target="_blank"
               rel="noreferrer"
             >
               LinkedIn
             </a>
             <a
-              href="https://github.com/vikramsinghpatel"
+              href="https://github.com"
               target="_blank"
               rel="noreferrer"
             >

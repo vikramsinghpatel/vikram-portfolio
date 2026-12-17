@@ -2,6 +2,8 @@
 @use '../base/mixins' as *;
 
 .project-card {
+  position: relative;
+  overflow: hidden;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: $radius-lg;
@@ -9,16 +11,51 @@
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
+  transition:
+    transform 0.45s $ease-apple,
+    box-shadow 0.45s $ease-apple,
+    border-color 0.35s $ease-apple;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      var(--spotlight-color),
+      transparent 45%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+    border-color: color-mix(in srgb, var(--accent-primary) 35%, var(--border-subtle));
+
+    &::before {
+      opacity: 1;
+    }
+
+    .project-card__arrow {
+      transform: translate(3px, -3px);
+    }
+  }
 
   &__tag {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 600;
-    color: var(--accent-primary);
-    margin-bottom: 0.5rem;
+    letter-spacing: 0.02em;
+    color: var(--text-secondary);
+    margin-bottom: 0.55rem;
   }
 
   &__title {
-    font-size: 1.25rem;
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
     margin-bottom: 0.65rem;
   }
 
@@ -37,28 +74,50 @@
 
     li {
       background: var(--bg-subtle);
-      font-size: 0.78rem;
+      border: 1px solid var(--border-subtle);
+      font-size: 0.76rem;
       font-weight: 500;
-      padding: 0.25rem 0.6rem;
-      border-radius: 0.4rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      transition: background-color 0.25s ease, transform 0.25s $ease-apple;
+
+      &:hover {
+        transform: translateY(-1px);
+      }
     }
   }
 
   &__cta {
     align-self: flex-start;
-    background: none;
-    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
     color: var(--accent-primary);
+    font-size: 0.86rem;
     font-weight: 600;
     cursor: pointer;
-    padding: 0.25rem 0;
+    padding: 0.5rem 1rem;
+    transition:
+      background-color 0.25s $ease-apple,
+      color 0.25s $ease-apple,
+      border-color 0.25s $ease-apple;
 
     &:hover {
-      text-decoration: underline;
+      background: var(--accent-primary);
+      color: var(--accent-fg);
+      border-color: var(--accent-primary);
     }
+  }
+
+  &__arrow {
+    display: inline-block;
+    transition: transform 0.3s $ease-spring;
   }
 }
 
-section.work{
-    @include dot-grid($bg: var(--bg-page), $space: $space-lg);
+section.work {
+  @include dot-grid($bg: var(--bg-page), $space: $space-lg);
 }

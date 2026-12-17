@@ -47,7 +47,7 @@ export function Hero() {
             <span>Figma Prototypes, HTML/SCSS & JS</span>
           </div>
           <div>
-            <strong>100,000+ Users</strong>
+            <strong>1M+ Users</strong>
             <span>Enterprise LWC, Angular & React UI</span>
           </div>
           <div>

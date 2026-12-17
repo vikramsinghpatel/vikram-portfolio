@@ -96,6 +96,7 @@
 
 .portfolio-footer {
   padding: $space-md;
+
   &__inner {
     display: flex;
     flex-wrap: wrap;
@@ -109,9 +110,11 @@
   &__links {
     display: flex;
     gap: $space-md;
-    @media (max-width: 768px){
+
+    @media (max-width: 768px) {
       flex-direction: column;
     }
+
     a {
       font-weight: 600;
       color: var(--accent-primary);
@@ -163,5 +166,20 @@
       padding: 0.28rem 0.65rem;
       border-radius: 0.4rem;
     }
+  }
+}
+
+.process-card,
+.role-card,
+.skill-card {
+  transition:
+    transform 0.4s $ease-apple,
+    box-shadow 0.4s $ease-apple,
+    border-color 0.3s $ease-apple;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card);
+    border-color: color-mix(in srgb, var(--accent-primary) 30%, var(--border-subtle));
   }
 }

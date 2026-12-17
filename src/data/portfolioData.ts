@@ -88,7 +88,7 @@ export const PROJECTS: CaseStudy[] = [
     uiCode:
       'Engineered 30+ reusable Salesforce LWC templates using semantic HTML5, modular SCSS, and ES6+ with WCAG 2.1 / 2.2 keyboard focus handling, screen-reader landmarks, and REST API integration.',
     impact:
-      'Served 100,000+ public users across 5 portals with zero-regression UI releases and 100% WCAG accessibility compliance across core citizen workflows.',
+      'Served 1M+ public users across 5 portals with zero-regression UI releases and 100% WCAG accessibility compliance across core citizen workflows.',
   },
   {
     id: 'in-sos-inbiz',
