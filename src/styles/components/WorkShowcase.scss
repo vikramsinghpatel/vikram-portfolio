@@ -195,29 +195,44 @@
 .device-laptop__base {
  position: relative;
  z-index: 2;
- width: 110%;
- height: .78rem;
- margin: -.02rem 0 0 -5%;
- border: 1px solid #8e8e8e;
- border-top: 1px solid #aaa;
- border-radius: 0 0 48% 48% / 0 0 38% 38%;
- background: linear-gradient(180deg, #f0f0f0 0%, #c8c8c8 22%, #999 58%, #dedede 88%, #8b8b8b 100%);
- box-shadow: inset 0 1px 1px rgba(255, 255, 255, .95), 0 4px 5px rgba(0, 0, 0, .12);
- clip-path: polygon(0 0, 100% 0, 96% 82%, 91% 100%, 9% 100%, 4% 82%);
+ width: 106%;
+ height: 1rem;
+ margin: -.015rem 0 0 -3%;
+ border: 1px solid #929292;
+ border-top: 1px solid #bcbcbc;
+ border-radius: 0 0 1.15rem 1.15rem / 0 0 .48rem .48rem;
+ background:
+  linear-gradient(180deg, rgba(255, 255, 255, .9) 0%, rgba(255, 255, 255, .2) 15%, transparent 32%),
+  linear-gradient(90deg, #888 0%, #d7d7d7 3%, #b9b9b9 15%, #eeeeee 50%, #b9b9b9 85%, #d7d7d7 97%, #888 100%);
+ box-shadow:
+  inset 0 1px 1px rgba(255, 255, 255, .95),
+  inset 0 -2px 3px rgba(80, 80, 80, .2),
+  0 4px 5px rgba(0, 0, 0, .12);
+}
+
+.device-laptop__base::before {
+ position: absolute;
+ top: 0;
+ left: 2.5%;
+ width: 95%;
+ height: 2px;
+ border-radius: 0 0 4px 4px;
+ background: linear-gradient(90deg, #777, #e8e8e8 12%, #aaa 50%, #e8e8e8 88%, #777);
+ content: "";
 }
 
 .device-laptop__trackpad {
  position: absolute;
- top: 1px;
+ top: 2px;
  left: 50%;
- width: 24%;
- height: 4px;
- border: 1px solid rgba(90, 90, 90, .4);
+ width: 23%;
+ height: 5px;
+ border: 1px solid rgba(90, 90, 90, .35);
+ border-top: 0;
  border-radius: 0 0 5px 5px;
- background: linear-gradient(180deg, rgba(110, 110, 110, .12), rgba(255, 255, 255, .3));
+ background: linear-gradient(180deg, rgba(115, 115, 115, .08), rgba(255, 255, 255, .3));
  transform: translateX(-50%);
 }
-
 .device-phone {
  position: relative;
  width: min(100%, 170px);
