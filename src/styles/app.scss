@@ -4,7 +4,7 @@
 .process-step{position:relative;flex:1 1 260px;min-width:0;min-height:290px;padding:1.6rem;border:1px solid var(--border-subtle);border-radius:1rem;background:var(--bg-surface);box-shadow:0 5px 22px rgba(15,23,42,.045);transition:transform .3s ease,box-shadow .3s ease}
 .process-step:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(15,23,42,.09)}
 .process-step__number{position:absolute;top:1.25rem;right:1.4rem;color:var(--text-secondary);font-size:.72rem;font-weight:750;letter-spacing:.1em}
-.process-step__icon{display:grid;width:3rem;height:3rem;place-items:center;margin-bottom:2.1rem;border-radius:.85rem;background:var(--bg-subtle);color:var(--text-primary);font-size:1.55rem}
+.process-step__icon{display:flex;width:3rem;height:3rem;align-items:center;justify-content:center;margin-bottom:2.1rem;border-radius:.85rem;background:var(--bg-subtle);color:var(--text-primary);font-size:1.55rem}
 .process-step .eyebrow-label{margin-bottom:.55rem}.process-step h3{margin:0;color:var(--text-primary);font-size:1.18rem;letter-spacing:-.035em;line-height:1.25}.process-step>p:last-child{margin:.75rem 0 0;color:var(--text-secondary);font-size:.84rem;line-height:1.7}
 .skills-section{background:var(--bg-page)}
 .skills-grid{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.4rem}
@@ -22,12 +22,12 @@
 .experience-item__role{flex:0 1 32%;min-width:230px}.experience-item__body{flex:1 1 55%;min-width:280px}.experience-item__role h3{margin:0 0 .4rem;color:var(--text-primary);font-size:1.35rem;font-weight:700;letter-spacing:-.04em;line-height:1.25}
 .experience-item__role>p:not(.experience-item__period){margin:0 0 .5rem;color:var(--text-primary);font-size:.9rem;font-weight:600}
 .experience-item__role>span{color:var(--text-secondary);font-size:.78rem}
-.experience-item__details{display:grid;gap:.85rem;margin:0;padding-left:1.1rem;color:var(--text-secondary);font-size:.86rem;line-height:1.75}
+.experience-item__details{display:flex;flex-direction:column;gap:.85rem;margin:0;padding-left:1.1rem;color:var(--text-secondary);font-size:.86rem;line-height:1.75}
 .experience-item__details li{padding-left:.3rem}.experience-item__details li::marker{color:var(--text-primary)}.experience-item__details strong{color:var(--text-primary);font-weight:650}
 .education-inline{display:flex;flex-wrap:wrap;gap:2rem;align-items:center;margin-top:2rem;padding-top:2rem;border-top:1px solid var(--border-subtle)}.education-inline .eyebrow-label{flex:0 0 150px;margin:0}.education-inline .education-card{flex:1 1 300px;}
 .education-card{display:flex;flex-direction:column;gap:.45rem;padding:1.25rem 1.4rem;border:1px solid var(--border-subtle);border-radius:1rem;background:var(--bg-surface);box-shadow:0 6px 24px rgba(15,23,42,.045)}
 .education-card__degree{color:var(--text-primary);font-size:1.05rem;font-weight:700;letter-spacing:-.025em}.education-card strong{color:var(--text-secondary);font-size:.88rem;font-weight:550}.education-card>span:last-child{color:var(--text-secondary);font-size:.78rem}
-.about-section{background:var(--bg-page)}.about-inner{display:flex;flex-wrap:wrap;gap:clamp(2rem,7vw,7rem);align-items:flex-start}.about-inner>.section-heading{flex:1 1 360px}.about-copy{flex:1 1 420px;}.about-section .section-heading{margin:0}.about-copy{display:grid;gap:1rem;padding-top:.2rem}.about-copy p{margin:0;color:var(--text-secondary);font-size:1rem;line-height:1.9}.about-copy p:first-child{color:var(--text-primary);font-size:1.08rem}
+.about-section{background:var(--bg-page)}.about-inner{display:flex;flex-wrap:wrap;gap:clamp(2rem,7vw,7rem);align-items:flex-start}.about-inner>.section-heading{flex:1 1 360px}.about-copy{flex:1 1 420px;}.about-section .section-heading{margin:0}.about-copy{display:flex;flex-direction:column;gap:1rem;padding-top:.2rem}.about-copy p{margin:0;color:var(--text-secondary);font-size:1rem;line-height:1.9}.about-copy p:first-child{color:var(--text-primary);font-size:1.08rem}
 .contact-section{padding:clamp(4rem,8vw,7rem) 0 1.5rem;background:var(--bg-inverted);color:var(--text-inverted)}
 .contact-section .eyebrow-label{color:color-mix(in srgb,var(--text-inverted) 65%,transparent)}
 .contact-section__inner>h2{margin:0;color:var(--text-inverted);font-size:clamp(3rem,7vw,5.8rem);font-weight:700;letter-spacing:-.075em;line-height:.98}
