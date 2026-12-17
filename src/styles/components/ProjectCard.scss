@@ -26,7 +26,6 @@
   &__header h3 { margin-top: 0.45rem; font-size: clamp(1.6rem, 3vw, 2.35rem); line-height: 1.15; }
   &__close { flex: 0 0 auto; border: 1px solid var(--border-subtle); border-radius: 999px; padding: 0.45rem 0.8rem; background: var(--bg-subtle); color: var(--text-primary); cursor: pointer; font: inherit; font-size: 0.82rem; }
   &__close:hover { border-color: var(--accent-primary); }
-  &__summary { max-width: 760px; margin-top: 1rem; color: var(--text-secondary); line-height: 1.65; }
   &__grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; margin-top: 1.75rem; @media (min-width: 700px) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   &__grid > div { border-top: 1px solid var(--border-subtle); padding-top: 0.85rem; }
   &__grid h4, &__stack h4 { margin-bottom: 0.45rem; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
