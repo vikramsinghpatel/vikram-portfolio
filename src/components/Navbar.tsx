@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import profilePic from '../assets/vikram-profile_pic.jpeg';
 import '../styles/components/navbar.scss';
 
@@ -10,7 +11,7 @@ interface NavbarProps {
   activeSection: string;
 }
 
-const THEME_OPTIONS: { id: Theme; label: string; icon: JSX.Element }[] = [
+const THEME_OPTIONS: { id: Theme; label: string; icon: ReactNode }[] = [
   {
     id: 'light',
     label: 'Light theme',
@@ -65,6 +66,9 @@ export function Navbar({ theme, onThemeChange, progress, activeSection }: Navbar
           </a>
           <a href="#experience" className={activeSection === 'experience' ? 'is-active' : ''}>
             Experience
+          </a>
+          <a href="#contact" className={activeSection === 'contact' ? 'is-active' : ''}>
+            Contact
           </a>
         </div>
 
