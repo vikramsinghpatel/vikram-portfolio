@@ -282,7 +282,7 @@
  z-index: 3;
  top: 8px;
  left: 50%;
- width: 31%;
+ width: 22%;
  height: 13px;
  border: 1px solid #252628;
  border-radius: 999px;
@@ -445,13 +445,13 @@
 /* Modern Chrome mobile browser chrome with fixed iPhone status icons */
 .device-phone__screen{display:flex;flex-direction:column}
 .device-phone-browser{display:flex;width:100%;height:100%;min-height:0;flex-direction:column;overflow:hidden;background:#fff;font-family:Arial,sans-serif}
-.device-phone-status{display:flex;height:25px;min-height:25px;flex:0 0 25px;align-items:center;justify-content:space-between;padding:0 11px 0 13px;background:#fff;color:#171717;font-size:9px;font-weight:700;line-height:1;letter-spacing:-.02em}
-.device-phone-status__time{display:block;min-width:28px;text-align:left;font-variant-numeric:tabular-nums}
-.device-phone-status__indicators{display:flex;height:100%;flex:0 0 auto;align-items:center;justify-content:flex-end;gap:4px}
-.device-phone-status__cellular{display:block;width:12px;height:10px;flex:0 0 12px;fill:#171717}
-.device-phone-status__wifi{display:block;width:13px;height:11px;flex:0 0 13px;overflow:visible;fill:none;stroke:#171717;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.device-phone-status{position:relative;display:flex;height:25px;min-height:25px;flex:0 0 25px;align-items:center;justify-content:space-between;padding:0 8px 0 11px;background:#fff;color:#171717;font-size:9px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.device-phone-status__time{display:block;min-width:27px;text-align:left;font-variant-numeric:tabular-nums}
+.device-phone-status__indicators{position:relative;z-index:4;display:flex;height:100%;flex:0 0 auto;align-items:center;justify-content:flex-end;gap:3px;padding-left:4px;background:#fff}
+.device-phone-status__cellular{display:block;width:10px;height:9px;flex:0 0 10px;fill:#171717}
+.device-phone-status__wifi{display:block;width:11px;height:10px;flex:0 0 11px;overflow:visible;fill:none;stroke:#171717;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .device-phone-status__wifi circle{fill:#171717;stroke:none}
-.device-phone-status__battery{position:relative;display:block;width:16px;height:8px;flex:0 0 16px;padding:1px;border:1px solid #171717;border-radius:2px}
+.device-phone-status__battery{position:relative;display:block;width:14px;height:8px;flex:0 0 14px;padding:1px;border:1px solid #171717;border-radius:2px}
 .device-phone-status__battery::after{position:absolute;top:2px;right:-3px;width:2px;height:3px;border-radius:0 1px 1px 0;background:#171717;content:""}
 .device-phone-status__battery i{display:block;width:72%;height:100%;border-radius:1px;background:#171717}
 .device-phone-browser__toolbar{display:flex;height:31px;min-height:31px;flex:0 0 31px;align-items:center;gap:6px;padding:0 8px;border-bottom:1px solid #e5e8ed;background:#fff}
@@ -461,8 +461,11 @@
 .device-phone-browser__menu{display:block;width:15px;height:15px;flex:0 0 15px}
 .device-phone-browser__viewport{display:flex;min-height:0;flex:1;align-items:flex-start;justify-content:center;overflow:hidden;background:#fff}
 .device-phone-browser__viewport img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;object-position:top center;background:#fff}
-.device-phone-browser__bottom{display:flex;height:31px;min-height:31px;flex:0 0 31px;align-items:center;justify-content:space-around;padding:0 9px;border-top:1px solid #e6e8eb;background:#fff}
-.device-phone-browser__bottom svg{display:block;width:14px;height:14px;fill:none;stroke:#5f6368;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.device-phone-browser__bottom .device-phone-browser__forward{opacity:.42}
+.device-phone-browser__bottom{display:flex;height:32px;min-height:32px;flex:0 0 32px;align-items:center;justify-content:space-between;gap:0;padding:0 13px;border-top:1px solid #e6e8eb;background:#fff}
+.device-phone-browser__bottom svg{display:block;width:15px;height:15px;flex:0 0 15px;fill:none;stroke:#5f6368;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.device-phone-browser__bottom svg:nth-child(3){width:16px;height:16px}
+.device-phone-browser__bottom svg:nth-child(4){width:16px;height:16px}
+.device-phone-browser__bottom svg:last-child{width:14px;height:14px}
+.device-phone-browser__bottom .device-phone-browser__forward{opacity:.38}
 .device-phone-home{display:flex;height:10px;min-height:10px;flex:0 0 10px;align-items:center;justify-content:center;background:#fff}
 .device-phone-home span{display:block;width:35px;height:3px;border-radius:999px;background:#171717}
