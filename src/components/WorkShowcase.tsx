@@ -14,8 +14,27 @@ export function WorkShowcase() {
     detailRef.current?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
   }, [selectedProject]);
 
+  const returnToCard = (id: string) => {
+    setSelectedId(null);
+    window.requestAnimationFrame(() => {
+      const card = document.getElementById(`project-card-${id}`);
+      card?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+      card?.focus({ preventScroll: true });
+    });
+  };
+
   const handleSelect = (id: string) => {
-    setSelectedId(current => current === id ? null : id);
+    setSelectedId(current => {
+      if (current === id) {
+        window.requestAnimationFrame(() => {
+          const card = document.getElementById(`project-card-${id}`);
+          card?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+          card?.focus({ preventScroll: true });
+        });
+        return null;
+      }
+      return id;
+    });
   };
 
   return (
@@ -48,7 +67,7 @@ export function WorkShowcase() {
                 <p className="eyebrow-label">{selectedProject.tag}</p>
                 <h3 id="project-detail-title">{selectedProject.title}</h3>
               </div>
-              <button type="button" className="project-detail__close" onClick={() => setSelectedId(null)} aria-label="Close project details">Close <span aria-hidden="true">×</span></button>
+              <button type="button" className="project-detail__close" onClick={() => returnToCard(selectedProject.id)} aria-label="Close project details">Close <span aria-hidden="true">×</span></button>
             </div>
             <p className="project-detail__summary">{selectedProject.summary}</p>
             <div className="project-detail__grid">
