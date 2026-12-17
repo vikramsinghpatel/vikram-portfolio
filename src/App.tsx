@@ -45,7 +45,7 @@ export function App() {
             <div data-reveal>
               <p className="eyebrow-label about-band__eyebrow">ABOUT ME</p>
               <h2 className="about-band__heading">Design thinking, backed by frontend execution.</h2>
-              <p className="about-band__copy">I translate user stories and product requirements into clear user flows, wireframes, Figma mockups and prototypes—then turn those designs into responsive, accessible frontend interfaces. My work spans public-sector portals and SaaS products.</p>
+              <p className="about-band__copy">I’ve worked on public-sector portals and SaaS products, partnering with product, backend and QA teams to take interfaces from design through frontend delivery.</p>
               <div className="about-band__stack">
                 {TECHNICAL_SKILLS.map(group => <div key={group.category} className="about-band__stack-group"><h4>{group.category}</h4><p>{group.items.join(' · ')}</p></div>)}
               </div>
