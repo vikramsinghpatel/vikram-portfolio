@@ -62,6 +62,16 @@ export function WorkShowcase() {
     </div>
     <h2 id="project-dialog-title">{selectedProject.title}</h2>
     <p className="project-dialog__summary">{selectedProject.summary}</p>
+    {selectedProject.screenshots && <div className="project-dialog__screenshots" aria-label={`${selectedProject.title} screenshots`}>
+     <figure className="project-dialog__screenshot project-dialog__screenshot--desktop">
+      <figcaption>Desktop view</figcaption>
+      <img src={selectedProject.screenshots.desktop} alt={`${selectedProject.title} website shown on desktop`} loading="lazy" decoding="async" />
+     </figure>
+     <figure className="project-dialog__screenshot project-dialog__screenshot--mobile">
+      <figcaption>Mobile view</figcaption>
+      <img src={selectedProject.screenshots.mobile} alt={`${selectedProject.title} website shown on mobile`} loading="lazy" decoding="async" />
+     </figure>
+    </div>}
     <div className="project-dialog__grid">
      <section><h3>What was the work about?</h3><p>{selectedProject.context}</p></section>
      <section><h3>Where did I contribute to the design?</h3><p>{selectedProject.design}</p></section>
