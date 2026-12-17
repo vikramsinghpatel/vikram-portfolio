@@ -10,6 +10,16 @@
     opacity: 1;
     transform: translateY(0);
   }
+
+  &__credentials {
+    margin: 0.85rem auto 0;
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+    line-height: 1.7;
+    text-align: center;
+
+    span { padding: 0 0.35rem; color: var(--accent-primary); }
+  }
 }
 
 .hero {
