@@ -13,6 +13,7 @@ export function ProjectCard({ project, index, isSelected, onSelect }: ProjectCar
 
   return (
     <button
+      id={`project-card-${project.id}`}
       type="button"
       className={`project-card${isSelected ? ' is-selected' : ''}`}
       data-reveal
