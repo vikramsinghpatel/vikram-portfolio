@@ -61,9 +61,7 @@ export const TECHNICAL_SKILLS: SkillGroup[] = [
   {
     category: "Tools & Workflow",
     items: [
-      "Cursor IDE",
-      "AI-Assisted Coding",
-      "Prompt Engineering",
+      "Figma",
       "Git",
       "Bitbucket",
     ],
@@ -230,7 +228,7 @@ export const PROJECTS: CaseStudy[] = [
   },
   {
     id: "in-sos-inbiz",
-    tag: "MTX Group · Figma Prototyping, Angular & AI Workflows",
+    tag: "MTX Group · Figma Prototyping & Angular",
     title: "INBiz BSD Modernization",
     summary:
       "Multi-step workflow prototyping, high-fidelity screen mockups, Angular template modernization, and REST API integration.",
@@ -241,7 +239,6 @@ export const PROJECTS: CaseStudy[] = [
       "SCSS",
       "ES6+",
       "REST APIs",
-      "Cursor IDE",
     ],
     story:
       "Analyzed multi-step Indiana Secretary of State business registration user stories where dense screens suffered from multi-browser layout shifts and slow rendering.",
