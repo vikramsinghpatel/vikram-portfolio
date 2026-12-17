@@ -27,9 +27,16 @@ const ORBIT_CARDS: OrbitItem[] = [
 export function WorkShowcase({ onSelect }: WorkShowcaseProps) {
   const stageRef = useRef<HTMLElement>(null);
   const [stageProgress, setStageProgress] = useState(0);
+  const [baseRadius, setBaseRadius] = useState(295);
 
   useEffect(() => {
     let ticking = false;
+
+    const handleResize = () => {
+      // Wide ring with compact cards leaves generous open center for "Selected works"
+      const safeRadius = Math.min(315, Math.max(245, window.innerHeight * 0.32));
+      setBaseRadius(safeRadius);
+    };
 
     const handleScroll = () => {
       if (!stageRef.current) return;
@@ -49,11 +56,14 @@ export function WorkShowcase({ onSelect }: WorkShowcaseProps) {
       }
     };
 
+    handleResize();
     handleScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', handleResize, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', handleResize);
       window.removeEventListener('resize', onScroll);
     };
   }, []);
@@ -61,8 +71,10 @@ export function WorkShowcase({ onSelect }: WorkShowcaseProps) {
   const totalProjects = PROJECTS.length;
   const stepAngle = 360 / ORBIT_CARDS.length;
 
-  const focusBlend = Math.min(Math.max((stageProgress - 0.06) / 0.12, 0), 1);
-  const carouselProgress = Math.min(Math.max((stageProgress - 0.14) / 0.86, 0), 1);
+  const introOpacity = Math.max(0, 1 - stageProgress / 0.07);
+  const focusBlend = Math.min(Math.max((stageProgress - 0.07) / 0.09, 0), 1);
+  const carouselProgress = Math.min(Math.max((stageProgress - 0.16) / 0.84, 0), 1);
+
   const continuousIndex = carouselProgress * (totalProjects - 1);
   const activeIndex = Math.round(continuousIndex);
   const activeProject = PROJECTS[activeIndex];
@@ -75,7 +87,7 @@ export function WorkShowcase({ onSelect }: WorkShowcaseProps) {
     const clamped = Math.min(Math.max(targetIdx, 0), totalProjects - 1);
     const stageTop = window.scrollY + stageRef.current.getBoundingClientRect().top;
     const scrollable = stageRef.current.offsetHeight - window.innerHeight;
-    const targetProgress = 0.14 + (clamped / (totalProjects - 1)) * 0.86;
+    const targetProgress = 0.16 + (clamped / (totalProjects - 1)) * 0.84;
     window.scrollTo({
       top: stageTop + scrollable * targetProgress,
       behavior: 'smooth',
@@ -89,15 +101,16 @@ export function WorkShowcase({ onSelect }: WorkShowcaseProps) {
         <div
           className="work-stage__intro"
           style={{
-            opacity: 1 - focusBlend,
-            transform: `translate(-50%, calc(-50% - ${focusBlend * 28}px))`,
-            pointerEvents: focusBlend > 0.5 ? 'none' : 'auto',
+            opacity: introOpacity,
+            visibility: introOpacity <= 0.01 ? 'hidden' : 'visible',
+            transform: `translate(-50%, calc(-50% - ${(1 - introOpacity) * 24}px))`,
+            pointerEvents: introOpacity < 0.5 ? 'none' : 'auto',
           }}
         >
           <p className="eyebrow-label">2020 — TODAY · {totalProjects} CASE STUDIES</p>
           <h2 className="section-title">Selected works</h2>
           <p className="work-stage__sub">
-            Scroll or step through each enterprise case study
+            A few complex systems I’ve had the joy of making clearer
           </p>
         </div>
 
@@ -106,8 +119,9 @@ export function WorkShowcase({ onSelect }: WorkShowcaseProps) {
           className="work-stage__spotlight"
           style={{
             opacity: focusBlend,
-            transform: `translateY(calc(-50% + ${(1 - focusBlend) * 20}px))`,
-            pointerEvents: focusBlend < 0.4 ? 'none' : 'auto',
+            visibility: focusBlend <= 0.01 ? 'hidden' : 'visible',
+            transform: `translateY(calc(-50% + ${(1 - focusBlend) * 18}px))`,
+            pointerEvents: focusBlend < 0.6 ? 'none' : 'auto',
           }}
         >
           <div className="work-stage__nav-row">
@@ -152,7 +166,6 @@ export function WorkShowcase({ onSelect }: WorkShowcaseProps) {
 
           <h3 className="work-stage__project-title">{activeProject.title}</h3>
           <p className="work-stage__project-tag">{activeProject.tag}</p>
-          <p className="work-stage__project-summary">{activeProject.summary}</p>
 
           <button
             type="button"
@@ -163,29 +176,39 @@ export function WorkShowcase({ onSelect }: WorkShowcaseProps) {
             <span>VIEW CASE STUDY</span>
           </button>
         </div>
-        {/* Orbiting Monochrome UI Cards */}
+        {/* Orbiting 3D Monochrome UI Cards */}
         <div
           className="work-stage__orbit"
           style={{
-            transform: `translate(calc(-50% + ${focusBlend * 28}vw), -50%)`,
+            transform: `translate(calc(-50% + ${focusBlend * 22}vw), -50%)`,
           }}
         >
           {ORBIT_CARDS.map((card, idx) => {
             const angleDeg = idx * stepAngle + orbitRotation;
             const angleRad = (angleDeg * Math.PI) / 180;
-            const radius = 365;
-            const x = Math.cos(angleRad) * radius;
-            const y = Math.sin(angleRad) * radius;
+            const x = Math.cos(angleRad) * baseRadius;
+            const y = Math.sin(angleRad) * baseRadius;
 
             const diff = Math.abs((((angleDeg - 180) % 360) + 540) % 360 - 180);
-            const proximity = Math.max(0, 1 - diff / 100);
-            const isFeatured = focusBlend > 0.35 && diff < 22;
+            const rawProximity = Math.max(0, 1 - diff / 95);
+            // Sharp falloff so ONLY the active 9 o'clock card enlarges while neighbors stay compact
+            const focusCurve = Math.pow(rawProximity, 2.2);
+            const isFeatured = focusBlend > 0.5 && diff < 18;
 
-            const cardScale = focusBlend > 0.2 ? 0.72 + proximity * 0.54 : 0.92;
-            const cardTilt = focusBlend > 0.2
-              ? (1 - proximity) * (angleDeg > 180 ? -10 : 10)
-              : angleDeg + 90;
-            const cardOpacity = focusBlend > 0.2 ? 0.3 + proximity * 0.7 : 1;
+            const ringTilt = Math.sin(angleRad) * -18;
+            const spotlightTiltZ = (1 - focusCurve) * (Math.sin(angleRad) * 8);
+            const cardTiltZ = focusBlend > 0.2 ? spotlightTiltZ : ringTilt;
+
+            const verticalFactor = Math.sin(angleRad);
+            const rotateX = focusBlend * (-verticalFactor * 24);
+            const rotateY = focusBlend * ((1 - focusCurve) * -20);
+            const translateZ = focusBlend * ((focusCurve - 0.4) * 120);
+
+            // Compact 0.58 scale in circle -> 0.58 neighbors & 1.38 featured card in spotlight
+            const circleScale = 0.58;
+            const spotlightScale = 0.58 + focusCurve * 0.8;
+            const cardScale = circleScale + focusBlend * (spotlightScale - circleScale);
+            const cardOpacity = focusBlend > 0.2 ? 0.32 + rawProximity * 0.68 : 1;
 
             return (
               <button
@@ -199,8 +222,8 @@ export function WorkShowcase({ onSelect }: WorkShowcaseProps) {
                 className={`orbit-card orbit-card--${card.variant} ${isFeatured ? 'is-featured' : ''}`}
                 style={{
                   opacity: cardOpacity,
-                  transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) rotate(${cardTilt}deg) scale(${cardScale})`,
-                  zIndex: Math.round(proximity * 30) + 1,
+                  transform: `translate3d(calc(-50% + ${x}px), calc(-50% + ${y}px), ${translateZ}px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) rotateZ(${cardTiltZ}deg) scale(${cardScale})`,
+                  zIndex: Math.round(focusCurve * 30) + 1,
                 }}
               >
                 <div className="orbit-card__chrome">

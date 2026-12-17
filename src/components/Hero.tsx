@@ -7,11 +7,11 @@ const HERO_METRICS = [
 ];
 
 const CLIENT_LOGOS = [
+  'MO PRO',
   'NYC MyCity',
   'MA DESE',
   'INBiz BSD',
-  'VT TVRS',
-  'MO PRO',
+  'NYC DCAS',
   'Lernlupe',
 ];
 

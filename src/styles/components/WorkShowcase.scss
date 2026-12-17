@@ -24,12 +24,16 @@
     @include respond(lg) {
       display: block;
       position: absolute;
-      top: 50%;
+      top: 54%;
       left: 50%;
       text-align: center;
       z-index: 10;
-      width: min(90vw, 420px);
+      width: min(90vw, 310px);
       transition: opacity 0.2s linear;
+
+      .section-title {
+        font-size: clamp(2.15rem, 3.6vw, 3.1rem);
+      }
     }
   }
 
@@ -180,19 +184,22 @@
     }
   }
 
-  &__orbit {
+    &__orbit {
     display: none;
 
     @include respond(lg) {
       display: block;
       position: absolute;
-      top: 50%;
+      top: 54%;
       left: 50%;
       width: 10px;
       height: 10px;
+      perspective: 1100px;
+      transform-style: preserve-3d;
       transition: transform 0.25s linear;
     }
   }
+
 
   &__mobile-grid {
     padding: $space-xl $space-md;
@@ -214,10 +221,10 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 205px;
-  height: 138px;
-  border-radius: 0.85rem;
-  padding: 0.65rem;
+  width: 250px;
+  height: 164px;
+  border-radius: 0.95rem;
+  padding: 0.8rem;
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-card);
   display: flex;
@@ -225,6 +232,8 @@
   justify-content: space-between;
   text-align: left;
   cursor: pointer;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
   will-change: transform, opacity;
   transition: box-shadow 0.35s $ease-apple, border-color 0.3s ease;
 
