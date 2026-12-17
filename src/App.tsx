@@ -80,7 +80,6 @@ export function App() {
                 <div className="editorial-row__body"><p>Created Figma mockups and responsive HTML5, SCSS and React.js components for Lernlupe, an EdTech SaaS platform serving European markets. Worked with product designers on shared responsive patterns and verified cross-breakpoint and cross-browser consistency.</p></div>
               </article>
             </div>
-            <div className="experience-cta" data-reveal><a href="/Vikram_Singh_Resume.pdf" download className="pill-cta"><span>Download Resume</span><span className="pill-cta__icon" aria-hidden="true">↓</span></a></div>
           </div>
         </section>
         <section id="education" className="section education-section">
@@ -94,6 +93,7 @@ export function App() {
                 <div className="editorial-row__body"><p>Master of Computer Applications (MCA).</p></div>
               </article>
             </div>
+            <div className="education-cta" data-reveal><a href="/Vikram_Singh_Resume.pdf" download className="pill-cta"><span>Download Resume</span><span className="pill-cta__icon" aria-hidden="true">↓</span></a></div>
           </div>
         </section>
       </main>
