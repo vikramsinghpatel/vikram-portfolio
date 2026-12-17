@@ -27,7 +27,7 @@ export function WorkShowcase() {
  return <section id="work" className="section work-section" aria-labelledby="work-title">
   <div className="container work-section__container">
    <div className="section-heading">
-    <p className="eyebrow-label">SELECTED PROJECTS</p>
+    <p className="eyebrow-label">CASE STUDIES</p>
     <h2 id="work-title" className="section-title">Selected Work</h2>
     <p className="section-intro">Enterprise public-sector portals and international SaaS products delivered through a consistent User Story → Figma Design → UI Code workflow.</p>
    </div>
