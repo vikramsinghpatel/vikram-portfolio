@@ -67,6 +67,9 @@ export function Navbar({ theme, onThemeChange, progress, activeSection }: Navbar
           <a href="#experience" className={activeSection === 'experience' ? 'is-active' : ''}>
             Experience
           </a>
+          <a href="#education" className={activeSection === 'education' ? 'is-active' : ''}>
+            Education
+          </a>
           <a href="#contact" className={activeSection === 'contact' ? 'is-active' : ''}>
             Contact
           </a>
