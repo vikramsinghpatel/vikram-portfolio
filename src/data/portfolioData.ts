@@ -15,7 +15,7 @@ export const PROJECTS: CaseStudy[] = [
   {
     id: "in-sos-inbiz",
     category: "Government service · MTX Group",
-    title: "Indiana Secretary of State's Business Services Division - InBiz BSD",
+    title: "INBiz BSD — Indiana Business Services",
     summary:
       "Modernisation of Indiana Secretary of State business services using Angular.",
     contribution: "Figma wireframes · UI modernisation · Angular",
@@ -36,7 +36,7 @@ export const PROJECTS: CaseStudy[] = [
   {
     id: "nyc-mycity",
     category: "Public sector · MTX Group",
-    title: "NYC MyCity Child Care",
+    title: "NYC MyCity — Child Care",
     summary:
       "A city-services portal bringing public information and digital service journeys together.",
     contribution: "User flows · Figma UI · Salesforce LWC",
@@ -76,7 +76,7 @@ export const PROJECTS: CaseStudy[] = [
   {
     id: "mo-pro",
     category: "Public sector · MTX Group",
-    title: "Missouri Division of Professional Registration (MOPRO)",
+    title: "MO PRO — Professional Registration",
     summary:
       "A government digital experience focused on making public services easier to navigate.",
     contribution: "User flows · Figma UI · Salesforce LWC",
@@ -97,7 +97,7 @@ export const PROJECTS: CaseStudy[] = [
   {
     id: "ma-dese",
     category: "Public sector · MTX Group",
-    title: "Massachusetts Department of Elementary and Secondary Education (DESE)",
+    title: "MA DESE — Education Portal",
     summary:
       "A public-sector portal shaped around clear information and practical user workflows.",
     contribution: "User flows · Figma UI · Salesforce LWC",
@@ -118,7 +118,7 @@ export const PROJECTS: CaseStudy[] = [
   {
     id: "sa-health",
     category: "Public health · MTX Group",
-    title: "South Australia Dept of Health — COVID Case Tracking",
+    title: "SA Health — COVID-19 Case Tracking",
     summary:
       "Public-health case tracking interfaces developed during the COVID response.",
     contribution: "UI/UX design · Salesforce LWC",
@@ -135,7 +135,7 @@ export const PROJECTS: CaseStudy[] = [
   {
     id: "vt-tvrs",
     category: "Vermont Department of Health · MTX Group",
-    title: "Vermont TVRS — COVID-19 Vaccine Registration",
+    title: "Vermont — COVID-19 Vaccine Registration",
     summary:
       "A self-registration application that helped Vermonters create an account, find vaccination clinics and book COVID-19 vaccine appointments online.",
     contribution: "User flows · Figma UI · Salesforce LWC",
@@ -156,7 +156,7 @@ export const PROJECTS: CaseStudy[] = [
   {
     id: "lernlupe",
     category: "Education SaaS · Arcadix Infotech",
-    title: "Lernlupe - Swiss Digital Learning And Adaptive Assessment Platform",
+    title: "Lernlupe — Digital Learning Platform",
     summary:
       "Responsive education SaaS interfaces developed for European markets.",
     contribution: "Figma mockups · Responsive UI · React",

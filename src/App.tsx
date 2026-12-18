@@ -61,7 +61,7 @@ export function App() {
    <div className="contact-links">
     <a href="tel:+919532367620" className="contact-link"><span className="contact-link__label">PHONE</span><strong>+91 95323 67620</strong><span className="material-symbols-outlined contact-link__arrow" aria-hidden="true">arrow_outward</span></a>
     <a href="https://www.linkedin.com/in/vikram-singh-patel/" target="_blank" rel="noreferrer" className="contact-link"><span className="contact-link__label">LINKEDIN</span><strong>LinkedIn</strong><span className="material-symbols-outlined contact-link__arrow" aria-hidden="true">arrow_outward</span></a>
-    <a href="https://github.com/vikramsinghpate" target="_blank" rel="noreferrer" className="contact-link"><span className="contact-link__label">GITHUB</span><strong>GitHub</strong><span className="material-symbols-outlined contact-link__arrow" aria-hidden="true">arrow_outward</span></a>
+    <a href="https://github.com/vikramsinghpatel" target="_blank" rel="noreferrer" className="contact-link"><span className="contact-link__label">GITHUB</span><strong>GitHub</strong><span className="material-symbols-outlined contact-link__arrow" aria-hidden="true">arrow_outward</span></a>
    </div>
    <div className="contact-actions"><a href="/Vikram_Singh_Resume.pdf" download className="button button--light">Download resume <span className="material-symbols-outlined" aria-hidden="true">download</span></a></div>
    <div className="contact-section__bottom"><span>© 2026 Vikram Singh</span></div>
