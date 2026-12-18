@@ -3,6 +3,9 @@
 .work-section {
  position: relative;
  background: var(--bg-page);
+  /* Fade out the bottom 120px of the entire section's background */
+  -webkit-mask-image: linear-gradient(to top, var(--bg-page) calc(100% - 120px), transparent 100%);
+  mask-image: linear-gradient(to top, var(--bg-page) calc(100% - 120px), transparent 100%);
 }
 
 .work-section__container {
