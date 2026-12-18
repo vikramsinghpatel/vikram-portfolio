@@ -9,7 +9,7 @@ import './styles/app.scss';
 const SKILLS = [
  { icon:'design_services', title:'UI/UX Design & Prototyping', skills:['Figma (Wireframes & Prototypes)','High-Fidelity Design Mockups','Component Variants & Design Systems','Information Architecture','Responsive Layout Grids'] },
  { icon:'web', title:'Core UI & Styling', skills:['HTML5','CSS3 / SCSS (Sass)','JavaScript (ES6+)','SLDS Design Tokens','Cross-Browser Compatibility'] },
- { icon:'accessibility_new', title:'Accessibility & Quality', skills:['WCAG 2.1 / 2.2 Practices','Semantic HTML','Keyboard Navigation & Focus Flow','Screen Reader Landmarks'] },
+ { icon:'accessibility_new', title:'Accessibility & Quality', skills:['WCAG 2.1 / 2.2 Practices','Semantic HTML & ARIA','Keyboard Navigation & Focus Management','Screen Reader Testing'] },
  { icon:'terminal', title:'Frameworks & Workflow', skills:['Salesforce LWC & OmniStudio','Angular','React.js (UI Views & JSX)','UI Events & Interaction States','Git / GitHub'] },
 ];
 export function App() {
@@ -42,17 +42,6 @@ export function App() {
    <section id="skills" className="section skills-section" aria-labelledby="skills-title"><div className="container">
     <div className="section-heading reveal-on-scroll"><h2 id="skills-title" className="section-title">Core Stack &amp; Design Tools</h2></div>
     <div className="skills-grid">{SKILLS.map(group=><article className="skill-card reveal-on-scroll" key={group.title}><div className="skill-card__heading"><span className="material-symbols-outlined" aria-hidden="true">{group.icon}</span><h3>{group.title}</h3></div><ul>{group.skills.map(skill=><li key={skill}>{skill}</li>)}</ul></article>)}</div>
-   </div></section>
-   <section id="accessibility" className="section accessibility-section" aria-labelledby="accessibility-title"><div className="container">
-    <div className="section-heading reveal-on-scroll"><p className="eyebrow-label">BUILT FOR EVERYONE</p><h2 id="accessibility-title" className="section-title">Accessibility by Design</h2><p className="section-intro">Accessibility is part of how I design and build interfaces—not a final-stage check. These are the key practices I apply throughout UI implementation and validation.</p></div>
-    <div className="accessibility-grid">
-     <article className="accessibility-card reveal-on-scroll"><div className="accessibility-card__heading"><span className="material-symbols-outlined" aria-hidden="true">code</span><h3>Semantic HTML &amp; Content</h3></div><ul><li>Semantic elements and clear heading hierarchy</li><li>Meaningful link names; announce when links open in a new tab</li><li>Useful image alt text, form labels and structured tables</li><li>Captions for tables and figures where appropriate</li></ul></article>
-     <article className="accessibility-card reveal-on-scroll"><div className="accessibility-card__heading"><span className="material-symbols-outlined" aria-hidden="true">keyboard</span><h3>Keyboard Accessibility</h3></div><ul><li>Logical tab order without duplicate stops</li><li>Keyboard access to interactive elements, menus and dropdowns</li><li>Visible focus indicators</li><li>Skip link to main content</li></ul></article>
-     <article className="accessibility-card reveal-on-scroll"><div className="accessibility-card__heading"><span className="material-symbols-outlined" aria-hidden="true">web_asset</span><h3>Accessible Components</h3></div><ul><li>Accessible names, roles and states</li><li>Move focus into dialogs and keep it within the modal</li><li>Support Escape to close dismissible dialogs</li><li>Return focus to the trigger when the dialog closes</li></ul></article>
-     <article className="accessibility-card reveal-on-scroll"><div className="accessibility-card__heading"><span className="material-symbols-outlined" aria-hidden="true">contrast</span><h3>Visual Accessibility</h3></div><ul><li>Check text and interface colour contrast</li><li>Maintain readable typography and clear hierarchy</li><li>Do not rely on colour alone to convey meaning</li></ul></article>
-     <article className="accessibility-card reveal-on-scroll"><div className="accessibility-card__heading"><span className="material-symbols-outlined" aria-hidden="true">record_voice_over</span><h3>Screen Reader Support</h3></div><ul><li>Test with system screen readers and macOS VoiceOver</li><li>Check landmarks, headings and reading order</li><li>Verify meaningful names and interaction feedback</li></ul></article>
-     <article className="accessibility-card reveal-on-scroll"><div className="accessibility-card__heading"><span className="material-symbols-outlined" aria-hidden="true">fact_check</span><h3>Testing &amp; Validation</h3></div><ul><li>Manual keyboard navigation checks</li><li>Chrome DevTools Lighthouse accessibility audits</li><li>Responsive and cross-browser validation</li></ul></article>
-    </div>
    </div></section>
    <section id="experience" className="section experience-section" aria-labelledby="experience-title"><div className="container">
     <div className="section-heading reveal-on-scroll"><h2 id="experience-title" className="section-title">Career &amp; Education</h2></div>
