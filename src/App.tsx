@@ -39,9 +39,6 @@ export function App() {
      <article className="process-step reveal-on-scroll"><span className="process-step__number">04</span><span className="material-symbols-outlined process-step__icon" aria-hidden="true">fact_check</span><p className="eyebrow-label">VALIDATE</p><h3>Test &amp; Handover</h3><p>Run component-level unit tests and end-to-end system checks, verify responsive and accessibility behaviour, then hand over the validated UI layer for integration.</p></article>
     </div>
    </div></section>
-   <section id="skills"<span className="material-symbols-outlined process-step__icon" aria-hidden="true">fact_check</span><p className="eyebrow-label">VALIDATE</p><h3>Test &amp; Handover</h3><p>Run component-level unit tests and end-to-end system checks, verify responsive and accessibility behaviour, then hand over the validated UI layer for integration.</p></article>
-    </div>
-   </div></section>
    <section id="skills" className="section skills-section" aria-labelledby="skills-title"><div className="container">
     <div className="section-heading reveal-on-scroll"><h2 id="skills-title" className="section-title">Core Stack &amp; Design Tools</h2></div>
     <div className="skills-grid">{SKILLS.map(group=><article className="skill-card reveal-on-scroll" key={group.title}><div className="skill-card__heading"><span className="material-symbols-outlined" aria-hidden="true">{group.icon}</span><h3>{group.title}</h3></div><ul>{group.skills.map(skill=><li key={skill}>{skill}</li>)}</ul></article>)}</div>
