@@ -442,7 +442,7 @@
 .device-browser__profile{display:flex;width:16px;height:16px;flex:0 0 16px;align-items:center;justify-content:center;border-radius:50%;background:#d7e3fc;color:#174ea6;font-size:8px;font-weight:700}
 .device-browser__more{width:13px;height:13px;flex:0 0 auto}
 .device-browser__viewport{min-height:0;flex:1;overflow:hidden;background:#fff}
-.device-browser__viewport img{display:block;width:100%;height:100%;object-fit:contain;object-position:top center;background:#fff}
+.device-browser__viewport img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;background:#fff}
 @media(max-width:760px){.device-browser__tabbar{height:18px;min-height:18px;flex-basis:18px;padding:0 5px}.device-browser__tab{height:16px;font-size:6px}.device-browser__toolbar{min-height:23px;height:23px;flex-basis:23px;gap:4px;padding:0 5px}.device-browser__navigation{gap:3px}.device-browser__navigation svg,.device-browser__more{width:10px;height:10px}.device-browser__address{height:16px;gap:4px;font-size:6px}.device-browser__profile{width:13px;height:13px;flex-basis:13px;font-size:7px}}
 
 /* Modern Chrome mobile browser chrome with fixed iPhone status icons */
